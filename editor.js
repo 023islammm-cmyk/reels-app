@@ -280,8 +280,12 @@ $("eSend").onclick = () => {
 $("rvBack").onclick = () => { ev().pause(); $("rvBack").style.display = "none"; $("review").style.display = "flex"; };
 function toastClose(text) { $("toast").textContent = text; $("toast").style.display = "block";
   setTimeout(() => { try { tg.close(); } catch (e) {} }, 2600); }
-$("rvWrite").onclick = async () => { haptic(); const r = await api("/api/order/text", {token: D.token, order: ED.order});
-  if (r.ok) { try { tg.close(); } catch (e) {} } else toastClose(r.error || T.app_failed); };
+// Dec 3 (owner): a wrong word inside the graphics -> the screenshot page (the written way is gone)
+$("rvWrite").onclick = async () => { haptic(); ev().pause();
+  try {
+    if (!window.openShots) await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "shots.js" : "/app/shots.js"; sc.onload = ok; sc.onerror = no; document.body.append(sc); });
+    openShots(ED.order);
+  } catch (e) { toastClose(T.app_failed); } };
 $("rvYes").onclick = async () => { haptic("heavy");
   if (ED.order) {  // a real order: the changes go to the bot, the new video comes to the chat
     if ($("rvYes").disabled) return; $("rvYes").disabled = true;

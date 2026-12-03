@@ -537,6 +537,16 @@ async function boot() {
     : {app_send_this: "Осы стильде видео жіберу", app_swipe_hint: "келесі стиль", app_act_demo: "Демоны өзгерту", nav_styles: "Стильдер",
     nav_podcast: "Подкаст", nav_creative: "Креатив", nav_profile: "Профиль", pod_text: "/podcast https://youtube.com/...", pod_chat: "Чатқа өту", pod_soon: "Жақында мұнда подкаст бөлімі ашылады.", pod_ok: "Түсінікті"};
   Object.keys(NEW).forEach(k => { if (!T[k]) T[k] = NEW[k]; });
+  // Dec 3 (owner): opened from the chat's «📸 Скриншотпен түзетемін» (?shot=1031): only the screenshot page
+  const SHOT = new URLSearchParams(location.search).get("shot") || "";
+  if (/^\d{1,9}$/.test(SHOT)) {
+    document.head.insertAdjacentHTML("beforeend", "<style>#app{visibility:hidden}</style>");
+    try {
+      await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "shots.js" : "/app/shots.js"; sc.onload = ok; sc.onerror = no; document.body.append(sc); });
+      openShots(+SHOT);
+    } catch (e) { $("app").style.visibility = "visible"; $("empty").style.display = "flex"; $("empty").textContent = T.app_failed; }
+    return;
+  }
   // Nov 12: opened from the chat's "✏️ Түзету" (?order=1031): straight into the editor on that order
   const ORDER = new URLSearchParams(location.search).get("order") || "";
   if (/^\d{1,9}$/.test(ORDER)) {
