@@ -21,8 +21,31 @@ main{padding:20px 0}article{width:min(100%,390px)}.return{padding:11px 16px 11px
 .top{height:69px;flex:none;padding:0 16px}.top .flex{gap:7px}.circle{width:40px;height:40px}.language{font-size:13px;letter-spacing:.5px;color:var(--gold);width:46px}
 .bottom{position:static;margin:auto 17px 0;padding:14px 0 16px}.intro{margin:9px 0 16px}.intro h1{font-size:30px}.intro p{max-width:300px}.option{margin:9px 0;min-height:70px;padding:11px}.option small{font-size:12px}.option strong{font-size:15px}
 .stage{height:clamp(252px,40dvh,350px);margin-top:15px}.poster{height:100%;width:auto;aspect-ratio:207/332}.dots{margin:6px 0}.caption h2{font-size:24px}.bottom .gold{margin-top:9px}.tray .gold{margin:0}.tray{margin-top:8px}.actions{margin-bottom:0}.overlay{position:relative;flex:1;min-height:100%;background:#101013bb}.overlay h1{margin:17px 0 12px}
-.money{color:var(--gold);margin-left:auto;white-space:nowrap}.rowtext{flex:1}.langlist{padding:12px}.langlist b{color:var(--gold)}.balance{font-size:38px;color:var(--gold)}.admin{margin:8px auto;display:flex;gap:12px;justify-content:center}.admin button{min-height:35px}.focus{height:clamp(250px,46dvh,490px);background:black;width:100%}.num{white-space:nowrap}.bottom .black{height:44px}.error{padding:14px;color:#ffcf83}.catalog h1{font-size:23px}
+.money{color:var(--gold);margin-left:auto;white-space:nowrap}.rowtext{flex:1}.langlist{padding:12px}.langlist b{color:var(--gold)}.balance{font-size:38px;color:var(--gold)}.admin{margin:8px auto;display:flex;gap:12px;justify-content:center}.admin button{min-height:35px}.num{white-space:nowrap}.bottom .black{height:44px}.error{padding:14px;color:#ffcf83}.catalog h1{font-size:23px}
 @media(max-width:355px){.brand{font-size:18px}.brand svg{width:21px}.top{padding:0 10px}.top .flex{gap:5px}.option{padding:9px}.tray .circle{width:38px;height:38px}.tray .gold{font-size:13px}.actions{gap:14px}}
+/* Keep the source frame intact. The poster extends under any spare space. */
+:host(.preview){overflow:hidden;container-type:size}
+:host(.preview) main,:host(.preview) article.on,:host(.preview) section{width:100%;max-width:none;height:100%;min-height:0!important}
+.player{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;width:100%;min-height:0;flex:1;overflow:hidden;background:#141416}
+.playerHead{padding:6px 12px;display:grid;grid-template-columns:40px 1fr 40px;gap:8px;align-items:center;text-align:center}
+.playerHead h1{font-size:19px;letter-spacing:-.55px;margin:0}
+.playerHead p{font-size:12px;line-height:16px;margin:3px 0 0;color:#cbc7bf}
+.cinema{position:relative;overflow:hidden;isolation:isolate;container-type:size;display:grid;place-items:center}
+.cinema .ambient{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(22px) saturate(1.12);pointer-events:none;z-index:-1}
+.cinema .focus{position:absolute;inset:0;margin:auto;display:block;width:100%;height:100%;max-width:100%;max-height:100%;border-radius:0;object-fit:contain;background:transparent}
+@supports(width:1cqh){.cinema .focus{width:min(100cqw,56.25cqh);height:min(100cqh,177.777778cqw)}}
+.playerFoot{display:flex;align-items:center;justify-content:center;padding:8px 10px 5px;gap:9px;background:linear-gradient(#242427,#121214)}
+@supports(height:1cqh){
+ .playerHead{min-height:clamp(0px,calc((100cqh - 177.777778cqw - 7px)/2),88px)}
+ .playerFoot{min-height:clamp(0px,calc((100cqh - 177.777778cqw + 7px)/2),95px)}
+}
+.playerFoot .gold{height:46px;min-width:0;flex:1;max-width:360px;font-size:14px;gap:6px;white-space:nowrap}
+.playerFoot .switch{margin:0;flex:none}
+.playerFoot .switch button{height:38px;font-size:13px;padding:0 13px}
+.playerFoot .gold svg{width:17px}
+.previewError{position:absolute;bottom:66px;left:10px;right:10px;background:#1c1c20ed;color:var(--gold);padding:12px;border-radius:15px;text-align:center}
+@media(max-width:375px){.playerFoot .switch button{padding:0 10px}.playerFoot .gold{font-size:13px}.playerFoot .gold svg{display:none}.playerFoot{gap:6px;padding-inline:7px}}
+@media(max-height:680px){.playerHead p{display:none}.playerHead{padding-block:3px}.playerFoot{padding-block:5px}}
 </style><main><article class=on><section></section></article></main>`
 const paths={heart:'M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z',up:'M5 15l7-7 7 7',down:'M5 9l7 7 7-7',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',go:'M3 12h18m-7-7 7 7-7 7',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14m0 3h.01',person:'M8 7a4 4 0 108 0a4 4 0 10-8 0M4 21a8 8 0 0116 0',idea:'M9 18c0-4-4-4-4-9a7 7 0 0114 0c0 5-4 5-4 9zM10 21h4',duo:'M2 4h8v16H2zM14 4h8v16h-8z',mic:'M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4',x:'M5 5l14 14M5 19 19 5',expand:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',logo:'M3 19 10 5h4L7 19zM12 19l6-12 4 7-10 5z'}
 const icon=x=>'<svg viewBox="0 0 24 24" fill="'+(x==='logo'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[x]+'"/></svg>',brand='<div class=brand>'+icon('logo')+'Reels</div>',B=(a,x,c='',l='')=>'<button data-a="'+a+'" class="'+c+'" '+(l?'aria-label="'+l+'"':'')+'>'+x+'</button>',circ=(a,x,l,c='')=>B(a,icon(x),'circle glass '+c,l),gold=(a,x)=>B(a,x+icon('go'),'gold'),waves=n=>'<div class=backdrop></div><svg class=waves viewBox="0 0 365 765" preserveAspectRatio="none" fill="none">'+Array.from({length:52},(_,a)=>'<path stroke="'+(a%9===0?'#ffe0a0':'#dadbdf')+'" opacity="'+(.065+.18*Math.pow(Math.cos(a/9),4))+'" stroke-width=".9" d="M-50 '+(510+a*5)+' C130 '+(194+a*9)+' 230 '+(590-a*9)+' 415 '+(n? -80+a*6:200+a*7)+'"/>').join('')+'</svg>'
@@ -76,7 +99,16 @@ function screen(){
  if(view==='help')x='<h1>'+L('Қалай бастаймын?','Как начать?','How to start')+'</h1><p>'+L('Тақырыпты таңдаңыз. Стильдерді жанға сырғытып көріңіз. Үлгіні басып, монтажға дейінгі және кейінгі видеоны салыстырыңыз.','Выберите тему. Листайте стили влево или вправо. Нажмите на пример и сравните видео до и после монтажа.','Choose a topic. Swipe to browse styles and tap a preview to compare the original with the edit.')+'</p><p>'+L('Стильді таңдаған соң файлды жүктеңіз. Дайын видео Telegram-ға келеді.','Выберите стиль и загрузите файл. Готовое видео придёт в Telegram.','Choose a style and upload your file. Your edit will arrive in Telegram.')+'</p>'+all()
  if(view==='detail'){
   const item=styles[i],kind=before?'before':'after'
-  x='<h1>'+name(i)+'</h1><p>'+desc(i)+'</p>'+(item[kind]?'<video class=focus controls playsinline preload="metadata" poster="'+demoUrl(item.id,kind+'.jpg')+'" src="'+demoUrl(item.id,kind+'.mp4')+'"></video>':'<img class=focus src="'+poster(i)+'">')+'<div class=controls><div class="glass switch">'+(item.before?B('before',L('Бұрын','До','Before'),before?'selected':''):'')+B('after',L('Кейін','После','After'),!before?'selected':'')+'</div></div>'+choose()
+  const still=item[kind]?demoUrl(item.id,kind+'.jpg'):poster(i)
+  const media=item[kind]
+    ? '<video class="focus" controls playsinline preload="metadata" poster="'+still+'" src="'+demoUrl(item.id,kind+'.mp4')+'"></video>'
+    : '<img class="focus" alt="'+name(i)+'" src="'+still+'">'
+  const toggle=item.before&&item.after
+    ? '<div class="glass switch">'+B('before',L('Бұрын','До','Before'),before?'selected':'')+B('after',L('Кейін','После','After'),!before?'selected':'')+'</div>'
+    : ''
+  return '<div class="player"><div class="playerHead">'+back()+'<div><h1>'+name(i)+'</h1><p>'+desc(i)+'</p></div>'+favorite()+'</div>'
+    +'<div class="cinema"><img class="ambient" alt="" src="'+still+'">'+media+'</div>'
+    +'<div class="playerFoot">'+toggle+choose()+'</div></div>'
  }
  if(view==='profile'){
   const plan=x=>lang==='en'?({mini:'Mini',start:'Start',pro:'Pro',premium:'Premium'}[x.id]||x.name):x.name
@@ -86,8 +118,23 @@ function screen(){
 }
 function draw(){
  s.querySelector('video')?.pause()
- s.innerHTML=screen()+(error?'<div class=error>'+esc(error)+'</div>':'')
+ host.classList.toggle('preview',view==='detail')
+ s.innerHTML=screen()+(error?'<div class="previewError">'+esc(error)+'</div>':'')
  host.scrollTop=0
+ // Sample only a tiny copy for the margins. The original video remains uncropped.
+ const video=s.querySelector('.cinema video')
+ if(video){
+  const ambient=document.createElement('canvas')
+  ambient.width=36;ambient.height=64;ambient.className='ambient'
+  const ctx=ambient.getContext('2d')
+  video.before(ambient)
+  video.ontimeupdate=()=>{
+   if(ctx&&video.readyState>=2&&video.isConnected){
+    try{ctx.drawImage(video,0,0,36,64)}catch{video.ontimeupdate=null}
+   }
+  }
+ }
+
 }
 function go(v){stack.push([view,topic,i,before]);view=v;before=false}
 function pop(){[view,topic,i,before]=stack.pop()||['home',4,groups[4][0],false]}
@@ -119,7 +166,7 @@ async function act(q){
   saving=saving.then(()=>api('/api/gold/language',{token:D.token,lang:selected})).then(r=>{if(!r.ok&&selected===lang){error=fail();draw()}})
  }else if(q==='profile')return account()
  else if(q==='admin'&&D.admin)return openAdmin()
- else if(q==='studio'&&D.admin){host.hidden=true;studio.hidden=false;stop();return}
+ else if(q==='studio'&&D.admin){if(typeof enterStudio==='function')enterStudio();host.hidden=true;studio.hidden=false;stop();return}
  else if(q.startsWith('pay')){
   busy=true
   await saving
@@ -165,7 +212,7 @@ body.goldMode .pg .pnTile b,body.goldMode .pg h4{color:#f1ce92}
 `
 const studio=document.createElement('button')
 studio.id='goldReturn';studio.textContent='‹ Reels';studio.hidden=true
-studio.onclick=()=>{stop();showPod(false);host.hidden=false;studio.hidden=true}
+studio.onclick=()=>{stop();showPod(false);document.body.classList.remove('studioOpen');host.hidden=false;studio.hidden=true}
 localize();draw()
 document.head.append(theme)
 document.body.classList.add('goldMode')
@@ -179,5 +226,8 @@ document.addEventListener('visibilitychange',async()=>{
  }
 })
 const resize=()=>{s.style.minHeight=host.clientHeight+'px'}
-if(window.ResizeObserver)new ResizeObserver(resize).observe(host);resize()
+if(window.ResizeObserver)new ResizeObserver(resize).observe(host)
+else window.addEventListener('resize',resize)
+resize()
+if($('launch'))$('launch').hidden=true
 })()

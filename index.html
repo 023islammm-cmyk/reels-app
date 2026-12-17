@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Reels Монтаж</title>
+<style>
+/* The studio is reachable only via the administrator's tools. Never paint it at startup. */
+body:not(.studioOpen) #app > :is(#feed,#glow,#nav,#pod){visibility:hidden;pointer-events:none}
+body:not(.studioOpen) #app #empty{visibility:visible}
+#launch{position:fixed;inset:0;z-index:50;display:grid;place-content:center;background:radial-gradient(ellipse at 90% 4%,#38383b,transparent 48%),#101113;color:#f5d297;font:700 24px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-1px}
+#launch[hidden]{display:none}
+#launch:after{content:"";height:2px;margin-top:10px;background:linear-gradient(90deg,transparent,#f5d297,transparent)}
+</style>
+<script>
+const goldSource=location.pathname.replace(/\/$/,"")==="/app"?"/app/gold.js?v=3":"gold.js?v=3";
+const goldPreload=document.createElement("link");
+goldPreload.rel="preload";goldPreload.as="script";goldPreload.href=goldSource;
+document.head.append(goldPreload);
+</script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--gold:#FFD15C;--muted:rgba(255,255,255,.62);
@@ -370,6 +384,7 @@ input[type=range]{width:100%;accent-color:#FFD15C}
 </style>
 </head>
 <body>
+<div id="launch" role="status">Reels</div>
 <div id="app">
   <div class="glow" id="glow"></div>
   <div class="feed" id="feed">
@@ -531,6 +546,7 @@ async function boot() {
   const params = new URLSearchParams(location.search);
   const editing = ["order","shot"].some(key => /^[0-9]{1,9}$/.test(params.get(key) || ""));
   D = await api("/api/init", {initData: tg ? tg.initData : "", editing});
+  if (editing || !D.ok) $("launch").hidden = true;
   if (!D.ok) { $("empty").style.display = "flex"; $("empty").textContent = D.offline
     ? "Бұл батырма ескірген. Чатта /start басып, жаңа «🎬 Видео жіберу» батырмасын басыңыз · Кнопка устарела: нажмите /start в чате и откройте новую кнопку"
     : "Ботта /start басыңыз · Нажмите /start в боте"; return; }
@@ -588,20 +604,28 @@ async function boot() {
   D.creatives = D.styles.filter(s => s.creative); D.rubrics = D.styles.filter(s => s.rubric);
   D.styles = D.styles.filter(s => !s.creative && !s.rubric);
   renderRail(); renderColors(); renderTariffs(); renderLooks(); renderCreatives(); renderRubrics(); setupNav();
-  pick(D.styles[0]);
-  // The admin can still enter the full editing workspace from Gold.
-  if (D.admin) {
-    setupGuide();
-    startWarm();
-  }
+  // Never load the studio player behind the home screen.
+  if (D.admin) setupGuide();
   D.goldLang = D.goldLang || D.lang || "kk";
   const sc = document.createElement("script");
-  sc.src = HOSTED ? "gold.js?v=2" : "/app/gold.js?v=2";
+  sc.src = goldSource;
   sc.onerror = () => {
+    $("launch").hidden = true;
     $("empty").style.display = "flex";
     $("empty").textContent = T.app_failed;
   };
   document.body.append(sc);
+}
+
+let studioReady = false;
+function enterStudio() {
+  if (!D.admin) return;
+  if (!studioReady) {
+    pick(D.styles[0]);
+    startWarm();
+    studioReady = true;
+  }
+  document.body.classList.add("studioOpen");
 }
 
 // ---------- Nov 22 (owner): the one-page guide. A client sees it at every opening (the demos load behind it);
@@ -1378,5 +1402,8 @@ async function openAdmin() {
   if (!window._adTimer) window._adTimer = setInterval(refreshAdmin, 15000);
   adminJs().then(() => window.panelTiles($("adBody"))).catch(() => {});
 }
-boot();
+boot().catch(() => {
+  $("launch").hidden = false;
+  $("launch").textContent = "Reels · " + (T.app_failed || "Қайта ашыңыз");
+});
 </script>
