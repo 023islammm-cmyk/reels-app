@@ -6,58 +6,58 @@
   // the page's top-level let/const (D, T, HOSTED, style) are shared globals, not window properties
   const app = () => (typeof D !== "undefined" && D) || {};
   const ru = () => app().lang === "ru";
-  const L = (o) => (o && typeof o === "object") ? (o[ru() ? "ru" : "kk"] || o.kk) : (o || "");
+  const L = (o) => (o && typeof o === "object") ? (o[app().lang] || o.kk) : (o || "");
   // a few marks every talking-head style shares
-  const TALL = {kk: "📱 Тік 9:16", ru: "📱 Вертикально 9:16"};
-  const VOICE = {kk: "🎙 Дауыс анық", ru: "🎙 Чёткий голос"};
-  const ANY = {kk: "🎬 Кез келген кадр", ru: "🎬 Любой кадр"};
-  const LIM = {kk: "⏱ {lim} дейін", ru: "⏱ до {lim}"};
-  const NOPHOTO = {kk: "🚫 Фото емес", ru: "🚫 Не фото"};
-  const NOMUTE = {kk: "🔇 Дауыссыз емес", ru: "🔇 Не без звука"};
-  const OWN = {kk: "Өзіңіз сөйлеген видео", ru: "Видео, где вы говорите"};
+  const TALL = {kk: "📱 Тік 9:16", ru: "📱 Вертикально 9:16", en: "📱 Vertical 9:16"};
+  const VOICE = {kk: "🎙 Дауыс анық", ru: "🎙 Чёткий голос", en: "🎙 Clear speech"};
+  const ANY = {kk: "🎬 Кез келген кадр", ru: "🎬 Любой кадр", en: "🎬 Any framing"};
+  const LIM = {kk: "⏱ {lim} дейін", ru: "⏱ до {lim}", en: "⏱ Up to {lim}"};
+  const NOPHOTO = {kk: "🚫 Фото емес", ru: "🚫 Не фото", en: "🚫 No photos"};
+  const NOMUTE = {kk: "🔇 Дауыссыз емес", ru: "🔇 Не без звука", en: "🔇 Sound required"};
+  const OWN = {kk: "Өзіңіз сөйлеген видео", ru: "Видео, где вы говорите", en: "Video of you speaking"};
   const talk = (extra = [], title = OWN) => ({t: title, chips: [TALL, LIM, VOICE, ANY, ...extra], no: [NOPHOTO, NOMUTE], lim: "max", f: "s1"});
 
   window.GUIDES = {
-    motion_pro: {steps: [talk()], result: {kk: "Сөзіңіз әдемі жазумен, шыны терезелер дыбыспен шығады", ru: "Красивые надписи и стеклянные окна под ваш голос"}},
-    explainer: {steps: [talk([{kk: "🗣 Түсіндіріп сөйлеңіз", ru: "🗣 Объясняйте"}])],
-                result: {kk: "Сіз кішкентай терезеде, қасында тірі инфографика", ru: "Вы в окошке, рядом живая инфографика"}},
-    inform: {steps: [talk([{kk: "📚 Білім, кеңес", ru: "📚 Знания, советы"}])],
-             result: {kk: "Сіз төменде, үстінде карточкалар, жоғарыда таймер", ru: "Вы внизу, сверху карточки и таймер"}},
-    expert: {steps: [talk([{kk: "🧍 Белге дейін, сәл алыстан", ru: "🧍 По пояс, чуть дальше"}])],
-             result: {kk: "Сіз қиылып, жылы сахнада шыны карта алдында тұрасыз", ru: "Вы вырезаны и стоите в тёплой сцене"}},
-    zerkalo: {steps: [talk([{kk: "🧍 Белге дейін", ru: "🧍 По пояс"}])],
-              result: {kk: "Бөлме қараңғыланады, артта түсті жарық, шыны панельдер", ru: "Комната темнеет, цветной свет, стеклянные панели"}},
-    kreativ: {steps: [talk([{kk: "📣 Бот туралы айтыңыз", ru: "📣 Расскажите о боте"}], {kk: "Шикі видеоңыз", ru: "Ваше сырое видео"})],
-              result: {kk: "Шикі мен дайын видео бір кадрда, астында бот жолағы", ru: "Сырое и готовое видео в одном кадре"}},
-    animation: {steps: [{t: {kk: "Видео не дауыс", ru: "Видео или голос"}, lim: "max", f: "s1",
-                         chips: [{kk: "🎙 Дауыс міндетті", ru: "🎙 Голос обязателен"}, {kk: "🙈 Бет керек емес", ru: "🙈 Лицо не нужно"},
-                                 {kk: "📲 Дайын видео да болады", ru: "📲 Можно готовое видео"}, {kk: "📐 Кез келген формат", ru: "📐 Любой формат"}, LIM],
+    motion_pro: {steps: [talk()], result: {kk: "Сөзіңіз әдемі жазумен, шыны терезелер дыбыспен шығады", ru: "Красивые надписи и стеклянные окна под ваш голос", en: "Captions and glass panels follow your voice"}},
+    explainer: {steps: [talk([{kk: "🗣 Түсіндіріп сөйлеңіз", ru: "🗣 Объясняйте", en: "🗣 Explain a topic"}])],
+                result: {kk: "Сіз кішкентай терезеде, қасында тірі инфографика", ru: "Вы в окошке, рядом живая инфографика", en: "You appear next to animated infographics"}},
+    inform: {steps: [talk([{kk: "📚 Білім, кеңес", ru: "📚 Знания, советы", en: "📚 Share advice"}])],
+             result: {kk: "Сіз төменде, үстінде карточкалар, жоғарыда таймер", ru: "Вы внизу, сверху карточки и таймер", en: "Cards and a timer appear above you"}},
+    expert: {steps: [talk([{kk: "🧍 Белге дейін, сәл алыстан", ru: "🧍 По пояс, чуть дальше", en: "🧍 Waist up, step back"}])],
+             result: {kk: "Сіз қиылып, жылы сахнада шыны карта алдында тұрасыз", ru: "Вы вырезаны и стоите в тёплой сцене", en: "A warm studio backdrop frames you"}},
+    zerkalo: {steps: [talk([{kk: "🧍 Белге дейін", ru: "🧍 По пояс", en: "🧍 Waist up"}])],
+              result: {kk: "Бөлме қараңғыланады, артта түсті жарық, шыны панельдер", ru: "Комната темнеет, цветной свет, стеклянные панели", en: "Soft light and glass panels"}},
+    kreativ: {steps: [talk([{kk: "📣 Бот туралы айтыңыз", ru: "📣 Расскажите о боте", en: "📣 Talk about the bot"}], {kk: "Шикі видеоңыз", ru: "Ваше сырое видео", en: "Your raw video"})],
+              result: {kk: "Шикі мен дайын видео бір кадрда, астында бот жолағы", ru: "Сырое и готовое видео в одном кадре", en: "Original and edit side by side"}},
+    animation: {steps: [{t: {kk: "Видео не дауыс", ru: "Видео или голос", en: "Video or voice"}, lim: "max", f: "s1",
+                         chips: [{kk: "🎙 Дауыс міндетті", ru: "🎙 Голос обязателен", en: "🎙 Speech required"}, {kk: "🙈 Бет керек емес", ru: "🙈 Лицо не нужно", en: "🙈 No face needed"},
+                                 {kk: "📲 Дайын видео да болады", ru: "📲 Можно готовое видео", en: "📲 Existing video OK"}, {kk: "📐 Кез келген формат", ru: "📐 Любой формат", en: "📐 Any format"}, LIM],
                          no: [NOPHOTO, NOMUTE]}],
-                result: {kk: "Сөзіңізге сай кейіпкерлер, суреттер мен жазулар", ru: "Персонажи, картинки и надписи под ваши слова"}},
+                result: {kk: "Сөзіңізге сай кейіпкерлер, суреттер мен жазулар", ru: "Персонажи, картинки и надписи под ваши слова", en: "Characters and captions illustrate your story"}},
     duel: {steps: [
-             {t: {kk: "Өзіңіз сөйлейсіз", ru: "Вы говорите"}, lim: "max", f: "s1",
-              chips: [{kk: "🤫 Ортада 20–30 с үндемейсіз", ru: "🤫 В середине молчите 20–30 с"}, TALL, LIM, VOICE]},  // the key mark first
-             {t: {kk: "Монтаждалмаған видео", ru: "Видео без монтажа"}, lim: "other", f: "s2",
-              chips: [{kk: "🎞 Бастапқы нұсқасы", ru: "🎞 Исходная версия"}, LIM]},
-             {t: {kk: "Монтаждалған видео", ru: "Смонтированное видео"}, lim: "other", f: "s3",
-              chips: [{kk: "✨ Дайын нұсқасы", ru: "✨ Готовая версия"}, LIM], no: [NOPHOTO]}],
-           result: {kk: "Сіз сөйлейсіз, төменде екі видео қатар салыстырылады", ru: "Вы говорите, внизу два видео сравниваются"}},
+             {t: {kk: "Өзіңіз сөйлейсіз", ru: "Вы говорите", en: "Your narration"}, lim: "max", f: "s1",
+              chips: [{kk: "🤫 Ортада 20–30 с үндемейсіз", ru: "🤫 В середине молчите 20–30 с", en: "🤫 Pause for 20–30 s in the middle"}, TALL, LIM, VOICE]},  // the key mark first
+             {t: {kk: "Монтаждалмаған видео", ru: "Видео без монтажа", en: "Unedited clip"}, lim: "other", f: "s2",
+              chips: [{kk: "🎞 Бастапқы нұсқасы", ru: "🎞 Исходная версия", en: "🎞 Original"}, LIM]},
+             {t: {kk: "Монтаждалған видео", ru: "Смонтированное видео", en: "Edited clip"}, lim: "other", f: "s3",
+              chips: [{kk: "✨ Дайын нұсқасы", ru: "✨ Готовая версия", en: "✨ Final cut"}, LIM], no: [NOPHOTO]}],
+           result: {kk: "Сіз сөйлейсіз, төменде екі видео қатар салыстырылады", ru: "Вы говорите, внизу два видео сравниваются", en: "Two clips appear below you"}},
     kreativ2: {steps: [
-                 {t: OWN, lim: "max", f: "s1", chips: [{kk: "🧍 Белге дейін, таза фон", ru: "🧍 По пояс, чистый фон"}, TALL, LIM, VOICE],
+                 {t: OWN, lim: "max", f: "s1", chips: [{kk: "🧍 Белге дейін, таза фон", ru: "🧍 По пояс, чистый фон", en: "🧍 Waist up, plain background"}, TALL, LIM, VOICE],
                   no: [NOPHOTO]},
-                 {t: {kk: "Карусель видеолары", ru: "Видео для карусели"}, lim: "other", f: "s2", multi: [3, 8],
-                  chips: [{kk: "🎠 3–8 видео", ru: "🎠 3–8 видео"}, {kk: "⏱ әрқайсысы 4 с бастап", ru: "⏱ каждое от 4 с"}, LIM]}],
-               result: {kk: "Видеолар кеудеңізді айнала карусель болып айналады", ru: "Видео крутятся каруселью вокруг вас"}},
+                 {t: {kk: "Карусель видеолары", ru: "Видео для карусели", en: "Carousel clips"}, lim: "other", f: "s2", multi: [3, 8],
+                  chips: [{kk: "🎠 3–8 видео", ru: "🎠 3–8 видео", en: "🎠 3–8 clips"}, {kk: "⏱ әрқайсысы 4 с бастап", ru: "⏱ каждое от 4 с", en: "⏱ At least 4 s each"}, LIM]}],
+               result: {kk: "Видеолар кеудеңізді айнала карусель болып айналады", ru: "Видео крутятся каруселью вокруг вас", en: "Videos rotate around you"}},
     kontent: {steps: [
-                {t: {kk: "Өз кіріспеңіз", ru: "Ваше вступление"}, lim: "other", f: "s1",
-                 chips: [{kk: "📱 Тік не көлденең", ru: "📱 Верт. или гориз."}, {kk: "⏱ 5–10 секунд", ru: "⏱ 5–10 секунд"}, VOICE,
-                         {kk: "🙂 Бас пен иық", ru: "🙂 Голова и плечи"}]},
-                {t: {kk: "Шетел видеосы", ru: "Зарубежное видео"}, lim: "max", f: "s2",
-                 chips: [{kk: "🌍 Кез келген тіл", ru: "🌍 Любой язык"}, LIM], no: [NOPHOTO]}],
-              result: {kk: "Басында сіз, сосын видео толық экранда қазақша сөйлейді", ru: "Сначала вы, потом видео на весь экран по-казахски"}},
+                {t: {kk: "Өз кіріспеңіз", ru: "Ваше вступление", en: "Your introduction"}, lim: "other", f: "s1",
+                 chips: [{kk: "📱 Тік не көлденең", ru: "📱 Верт. или гориз.", en: "📱 Portrait or landscape"}, {kk: "⏱ 5–10 секунд", ru: "⏱ 5–10 секунд", en: "⏱ 5–10 seconds"}, VOICE,
+                         {kk: "🙂 Бас пен иық", ru: "🙂 Голова и плечи", en: "🙂 Head and shoulders"}]},
+                {t: {kk: "Шетел видеосы", ru: "Зарубежное видео", en: "Foreign video"}, lim: "max", f: "s2",
+                 chips: [{kk: "🌍 Кез келген тіл", ru: "🌍 Любой язык", en: "🌍 Any language"}, LIM], no: [NOPHOTO]}],
+              result: {kk: "Басында сіз, сосын видео толық экранда қазақша сөйлейді", ru: "Сначала вы, потом видео на весь экран по-казахски", en: "Your intro, then a full-screen video in Kazakh"}},
   };
   GUIDES.animation2 = {steps: GUIDES.animation.steps,
-                       result: {kk: "Код салған стикер-кейіпкерлер, тез кесу", ru: "Стикер-персонажи, быстрый монтаж"}};
+                       result: {kk: "Код салған стикер-кейіпкерлер, тез кесу", ru: "Стикер-персонажи, быстрый монтаж", en: "Sticker characters and quick cuts"}};
 
   const CSS = `
 #pgGuide{position:absolute;inset:0;z-index:33;display:none;flex-direction:column;background:radial-gradient(120% 60% at 50% 0%,#3a2b10 0%,#0b0b0d 55%) #0b0b0d;
@@ -98,6 +98,9 @@
 #pgGuide .grow.compact .gside{gap:4px}`;
 
   const W = {
+    en: {need:"file(s) required", up:"⬆ 0/1 Choose file", ok:"✓ 1/1 Added", upMany:"⬆ 0/{n} Choose files",
+         okMany:"✓ {k} added", result:"Result", send:"Send", ex:"Example", made:"Edit",
+         few:"Select at least {n} videos", long:"Video is {len}. Limit: {max}"},
     kk: {need: "видео керек", up: "⬆ 0/1 Видео жүктеу", ok: "✓ 1/1 Видео қабылданды", upMany: "⬆ 0/{n} Видео жүктеу",
          okMany: "✓ {k} видео қабылданды", result: "Қорытынды нәтиже", send: "Жіберу", ex: "Мысал", made: "Нәтиже",
          few: "Кемінде {n} видео керек", long: "Видео ұзын: {len}. Ең көбі {max}"},
@@ -105,9 +108,10 @@
          okMany: "✓ Принято видео: {k}", result: "Итоговый результат", send: "Отправить", ex: "Пример", made: "Итог",
          few: "Нужно минимум {n} видео", long: "Видео длинное: {len}. Максимум {max}"},
   };
-  const w = () => W[ru() ? "ru" : "kk"];
+  const w = () => W[app().lang] || W.kk;
   const base = () => ((typeof HOSTED !== "undefined" && HOSTED) ? "guide/" : "/app/guide/");
   function seconds(s) {   // 150 -> «2,5 минутқа» / «2,5 минут»
+    if (app().lang === "en") return s + " s";
     if (s >= 60 && s % 30 === 0) { const m = String(s / 60).replace(".", ","); return ru() ? `${m} мин` : `${m} минутқа`; }
     return ru() ? `${s} секунд` : `${s} секундқа`;
   }
@@ -143,7 +147,7 @@
     }).join("");
     const count = g.steps.reduce((a, s) => a + (s.multi ? s.multi[0] : 1), 0);
     document.getElementById("pgGuide").innerHTML = `
-      <div class="gtop"><span class="gx" id="gclose">‹</span><div><b>${(typeof icon === "function" ? icon(style) + " " : "") + label(style)}</b>
+      <div class="gtop"><span class="gx" id="gclose">‹</span><div><b>${(typeof icon === "function" ? icon(style) + " " : "") + (window.goldName?.(style.id) || label(style))}</b>
         <small>${count}${g.steps.some(s => s.multi) ? "+" : ""} ${w().need}</small></div></div>
       <div class="grows">${rows}
         <div class="grow res${compact}">${reel(style.id, "r", w().made)}<div class="gside" style="justify-content:center;gap:8px">

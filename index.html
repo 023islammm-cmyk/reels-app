@@ -501,7 +501,9 @@ input[type=range]{width:100%;accent-color:#FFD15C}
 const tg = window.Telegram && Telegram.WebApp;
 const $ = id => document.getElementById(id);
 // Nov 12: on GitHub Pages the link says where the bot is (?api=https://...); here it is this server.
-const API = (() => { const a = new URLSearchParams(location.search).get("api") || ""; return /^https:\/\/[^/?#]+$/.test(a) ? a : ""; })();
+const API = (() => {
+  if (location.hostname === "023islammm-cmyk.github.io") return "https://app.reelsmontage.com";
+  const a = new URLSearchParams(location.search).get("api") || ""; return /^https:\/\/[^/?#]+$/.test(a) ? a : ""; })();
 const HOSTED = !!API;
 // Nov 16: demos come through the bot's permanent address (Cloudflare caches them close to the phone; GitHub Pages
 // answered in 0.5-1.8 s from Kazakhstan); the copy on GitHub Pages stays as the fallback
@@ -526,7 +528,9 @@ async function boot() {
   if (tg) { try { tg.ready(); tg.expand(); if (tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0")) tg.requestFullscreen();
     tg.setHeaderColor && tg.setHeaderColor("#000000"); tg.setBackgroundColor && tg.setBackgroundColor("#000000");
     tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {} }  // Nov 22: a swipe down shows the previous style, never closes the app
-  D = await api("/api/init", {initData: tg ? tg.initData : ""});
+  const params = new URLSearchParams(location.search);
+  const editing = ["order","shot"].some(key => /^[0-9]{1,9}$/.test(params.get(key) || ""));
+  D = await api("/api/init", {initData: tg ? tg.initData : "", editing});
   if (!D.ok) { $("empty").style.display = "flex"; $("empty").textContent = D.offline
     ? "Бұл батырма ескірген. Чатта /start басып, жаңа «🎬 Видео жіберу» батырмасын басыңыз · Кнопка устарела: нажмите /start в чате и откройте новую кнопку"
     : "Ботта /start басыңыз · Нажмите /start в боте"; return; }
@@ -585,8 +589,19 @@ async function boot() {
   D.styles = D.styles.filter(s => !s.creative && !s.rubric);
   renderRail(); renderColors(); renderTariffs(); renderLooks(); renderCreatives(); renderRubrics(); setupNav();
   pick(D.styles[0]);
-  setupGuide();
-  startWarm();
+  // The admin can still enter the full editing workspace from Gold.
+  if (D.admin) {
+    setupGuide();
+    startWarm();
+  }
+  D.goldLang = D.goldLang || D.lang || "kk";
+  const sc = document.createElement("script");
+  sc.src = HOSTED ? "gold.js?v=2" : "/app/gold.js?v=2";
+  sc.onerror = () => {
+    $("empty").style.display = "flex";
+    $("empty").textContent = T.app_failed;
+  };
+  document.body.append(sc);
 }
 
 // ---------- Nov 22 (owner): the one-page guide. A client sees it at every opening (the demos load behind it);
@@ -1039,6 +1054,7 @@ $("send").onclick = async () => {
   haptic("medium"); stop();
   started = await api("/api/start", {token: D.token, style: style.id, color, title_fx: style.tfx ? tfx : undefined});
   if (!started.ok) {
+    if (window.goldFailure && window.goldFailure(started)) return;
     if (started.need === "tariffs") { $("tarNote").textContent = T.app_no_balance; $("tarNote").style.display = "block"; open("tariffs"); }
     return;
   }
@@ -1051,7 +1067,7 @@ $("send").onclick = async () => {
 
 let GUIDEJS = null;
 function loadGuide() {
-  return GUIDEJS || (GUIDEJS = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "guide.js" : "/app/guide.js";
+  return GUIDEJS || (GUIDEJS = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "guide.js?v=2" : "/app/guide.js?v=2";
     sc.onload = ok; sc.onerror = () => { GUIDEJS = null; no(); }; document.body.append(sc); }));
 }
 // ---------- the client's own photos/logo + a short note (Nov 12); Duel needs all its videos
@@ -1179,7 +1195,7 @@ async function upload(files) {
   cancelled = false;
   const token = started.upload, total = files.reduce((a, f) => a + f.size, 0); let sent = 0, t0 = Date.now();
   $("upTitle").textContent = T.app_uploading; $("upWord").textContent = ""; $("upCancel").textContent = T.app_cancel;
-  $("upChip").textContent = icon(style) + " " + label(style);
+  $("upChip").textContent = icon(style) + " " + (window.goldName?.(style.id) || label(style));
   $("upThumb").src = URL.createObjectURL(files[0]) + "#t=0.1";
   $("upInfo").textContent = T.app_keep_open; $("upGlow").style.backgroundImage = $("glow").style.backgroundImage;
   $("upScreen").classList.add("show");
