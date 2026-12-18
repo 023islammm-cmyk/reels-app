@@ -46,30 +46,125 @@ main{padding:20px 0}article{width:min(100%,390px)}.return{padding:11px 16px 11px
 .previewError{position:absolute;bottom:66px;left:10px;right:10px;background:#1c1c20ed;color:var(--gold);padding:12px;border-radius:15px;text-align:center}
 @media(max-width:375px){.playerFoot .switch button{padding:0 10px}.playerFoot .gold{font-size:13px}.playerFoot .gold svg{display:none}.playerFoot{gap:6px;padding-inline:7px}}
 @media(max-height:680px){.playerHead p{display:none}.playerHead{padding-block:3px}.playerFoot{padding-block:5px}}
+.collectionTabs{margin:4px 16px 0;width:auto;flex:none}
+.collectionTabs button{font-size:14px;flex:1;padding:0 2px;height:39px}
+.library{display:flex;flex-direction:column;gap:14px;margin-top:19px}
+.library h1{font-size:27px;letter-spacing:-.9px;margin:0 17px}
+.shelfTitle{padding:0 17px 5px}
+.shelfTitle h2{font-size:19px;font-weight:600;letter-spacing:-.45px}
+.shelfTitle button{min-width:50px;min-height:35px;display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:14px}
+.shelfTitle svg{width:16px}
+.rail{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:2px 16px 7px}
+.tile{position:relative;display:block;overflow:hidden;isolation:isolate;scroll-snap-align:start;border-radius:20px;flex:0 0 35%;aspect-ratio:9/16;background:#19191b;box-shadow:0 3px 6px #0004;text-align:left}
+.tile video{pointer-events:none}.tile img,.tile video{object-fit:cover}.tile strong{background:#08090ba6;border:1px solid #fff2;border-radius:11px;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);text-align:center;padding:5px 2px;overflow-wrap:normal}.tile img,.tile video,.tile:after{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;z-index:-1}
+.tile:after{content:"";border-radius:inherit;background:linear-gradient(transparent 72%,#07070bf5 99%);box-shadow:inset 0 0 0 1px #ffffff35,inset 1px 1px 1px #ffffff49}
+.tile strong{font-weight:600;position:absolute;bottom:6px;left:5px;right:5px;font-size:12px;line-height:1.13;letter-spacing:-.25px;text-shadow:0 1px 4px #0007}
+.slideNum{min-width:145px;color:var(--gold);text-align:center;font-size:14px}
+@media(max-width:365px){.collectionTabs button{font-size:13px}.tile strong{font-size:11px;left:3px;right:3px;padding:4px 1px}.library h1{font-size:24px}}
+@media(max-height:740px){.library{gap:7px;margin-top:13px}.library h1{font-size:22px}.tile{flex-basis:35%}.shelfTitle{padding-bottom:1px}.top{height:57px}}
 </style><main><article class=on><section></section></article></main>`
 const paths={heart:'M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z',up:'M5 15l7-7 7 7',down:'M5 9l7 7 7-7',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',go:'M3 12h18m-7-7 7 7-7 7',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14m0 3h.01',person:'M8 7a4 4 0 108 0a4 4 0 10-8 0M4 21a8 8 0 0116 0',idea:'M9 18c0-4-4-4-4-9a7 7 0 0114 0c0 5-4 5-4 9zM10 21h4',duo:'M2 4h8v16H2zM14 4h8v16h-8z',mic:'M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4',x:'M5 5l14 14M5 19 19 5',expand:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',logo:'M3 19 10 5h4L7 19zM12 19l6-12 4 7-10 5z'}
 const icon=x=>'<svg viewBox="0 0 24 24" fill="'+(x==='logo'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[x]+'"/></svg>',brand='<div class=brand>'+icon('logo')+'Reels</div>',B=(a,x,c='',l='')=>'<button data-a="'+a+'" class="'+c+'" '+(l?'aria-label="'+l+'"':'')+'>'+x+'</button>',circ=(a,x,l,c='')=>B(a,icon(x),'circle glass '+c,l),gold=(a,x)=>B(a,x+icon('go'),'gold'),waves=n=>'<div class=backdrop></div><svg class=waves viewBox="0 0 365 765" preserveAspectRatio="none" fill="none">'+Array.from({length:52},(_,a)=>'<path stroke="'+(a%9===0?'#ffe0a0':'#dadbdf')+'" opacity="'+(.065+.18*Math.pow(Math.cos(a/9),4))+'" stroke-width=".9" d="M-50 '+(510+a*5)+' C130 '+(194+a*9)+' 230 '+(590-a*9)+' 415 '+(n? -80+a*6:200+a*7)+'"/>').join('')+'</svg>'
 const s=root.querySelector('section')
 const ids=['motion_pro','explainer','expert','animation','duel','inform','zerkalo']
-const styles=ids.map(id=>D.styles.find(v=>v.id===id))
-const groups=[[2,0,6],[1,5,0],[4,1],[3],ids.map((_,n)=>n)].map(group=>group.filter(n=>styles[n]))
-const poster=n=>(HOSTED?'guide/':'/app/guide/')+ids[n]+'/r_'+[3,3,2,1,3,0,4][n]+'.jpg'
+// Blog entries stay read-only until the server offers the corresponding style.
+const blog=[
+ ['M01','Алтын шынжыр','Золотая цепь','Gold chain','Көлемді металл мен алтын әріптер','Объёмный металл и золотые буквы','Sculpted metal and gold lettering'],
+ ['M02','Жылдамдық','Скорость','Speed','Жарыс ырғағымен қозғалатын сөздер','Текст в ритме гонки','Type that races across the frame'],
+ ['M03','Бірінші бет','Первая полоса','Front page','Газет бағандары мен портреттер','Газетные колонки и портреты','Newsprint columns and portraits'],
+ ['M04','Винил','Винил','Vinyl','Пластинка мен дауыс толқыны','Пластинка и звуковая волна','Spinning vinyl and voice waves'],
+ ['M05','Қараңғы бөлме','Фотоплёнка','Darkroom','Фотопленка мен жарық шағылысы','Плёнка и блики света','Film strips and light leaks'],
+ ['M06','Модуль','Модуль','Module','Қабатталып жиналатын 3D пішіндер','Трёхмерные блоки по слоям','3D blocks stack in layers'],
+ ['M07','Жүктелуде','Загрузка','Loading','Экрандағы терезелер мен курсор','Окна интерфейса и курсор','Desktop windows and a cursor'],
+ ['M08','Бағыт','Маршрут','Route','Картада сызылатын жол','Линия пути на карте','A route traced across a map'],
+ ['M09','Келесі деңгей','Новый уровень','Level up','Пиксельдер мен ойын белгілері','Пиксельная графика и игровые значки','Pixel art and game icons'],
+ ['M10','Орбита','Орбита','Orbit','Жарық нүктелер мен орбиталар','Светящиеся точки и орбиты','Glowing dots and orbits'],
+ ['W01','Мұқаба','Обложка','Cover','Журнал беттері мен көлбеу қаріп','Журнальные развороты и курсив','Magazine spreads and italic type'],
+ ['W02','Сиямен','Чернила','Ink','Қолмен салынған гүлдер','Цветы, нарисованные от руки','Hand-drawn flowers'],
+ ['W03','Диалог','Диалог','Dialogue','Мөлдір хабарламалар','Полупрозрачные сообщения','Translucent chat bubbles'],
+ ['W04','Бір сәт','Мгновение','Snapshot','Күнделік беттері мен фотолар','Дневник и моментальные фото','A diary of instant photos'],
+ ['W05','Сахна','Сцена','Stage','Шымылдық пен сахна жарығы','Занавес и свет софитов','Velvet curtains and spotlights'],
+ ['W06','Поп-арт','Поп-арт','Pop art','Комикс кадрлары мен жарқын сөздер','Кадры комикса и яркие слова','Comic panels and vivid type'],
+ ['W07','Студия','Студия','Studio','Дауысқа ілесетін дыбыс шкаласы','Шкала звука в такт голосу','Audio meters react to speech'],
+ ['W08','Қағаз қанат','Бумажные крылья','Paper wings','Пастель реңктері мен қағаз құстар','Пастельные тона и бумажные птицы','Pastel ribbons and paper birds'],
+ ['W09','Репетиция','Репетиция','Rehearsal','Секундомер мен жақын кадрлар','Секундомер и крупные планы','Stopwatch and close-ups'],
+ ['W10','Баспа','Печатная машинка','Typewriter','Қағазға басылған негізгі ойлар','Главные мысли на бумаге','Key ideas typed on paper']
+]
+const commonCount=ids.length
+ids.push(...blog.map(([code])=>'blog_'+code.toLowerCase()))
+// Demo media are independently available from the list of orderable styles.
+const blogSources={"M01": 1, "M02": 2, "M03": 3, "M04": 1, "M05": 1, "M06": 3, "M07": 2, "M08": 3, "M09": 2, "M10": 3, "W01": 5, "W02": 9, "W03": 4, "W04": 6, "W05": 8, "W06": 4, "W07": 7, "W08": 9, "W09": 5, "W10": 8}
+const blogClips=new Set(Object.keys(blogSources).map(code=>'blog_'+code.toLowerCase()))
+function previewURL(n,kind,ext){
+ const source=blogSources[entry(n)?.[0]]
+ return demoUrl(source&&kind==='before'?'blog_source'+source:ids[n],kind+'.'+ext)
+}
+const styles=ids.map(id=>{
+ const live=D.styles.find(v=>v.id===id)
+ return blogClips.has(id)?{...(live||{id,previewOnly:true}),before:true,after:true}:live
+})
+const groups=[[2,0,6],[1,5,0],[4,1],[3],Array.from({length:commonCount},(_,n)=>n)].map(group=>group.filter(n=>styles[n]))
+const shelves=['M','W'].map(letter=>blog.flatMap(([code],n)=>code[0]===letter?[commonCount+n]:[]))
+const entry=n=>blog[n-commonCount]
+function poster(n){
+ const code=entry(n)?.[0],base=HOSTED?'guide/':'/app/guide/'
+ return code?base+'blog_'+code[0].toLowerCase()+'/r_'+(Number(code.slice(1))-1)+'.jpg'
+            :base+ids[n]+'/r_'+[3,3,2,1,3,0,4][n]+'.jpg'
+}
+let shared=false
+const offsets={}
+const shelfTitle=row=>row?L('Қыздарға арналған','Для девушек','For women'):L('Ерлерге арналған','Для мужчин','For men')
+const sharedLabel=()=>L('Ортақ стильдер','Общие стили','Shared styles')
+function tileMedia(n){
+ const cover='<img alt="" src="'+poster(n)+'">'
+ if(!blogClips.has(ids[n]))return cover
+ return cover+'<video muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture data-loop="'+demoUrl(ids[n]+'_loop','after.mp4')+'"></video>'
+}
+function animateTile(v,shown){
+ if(!v.isConnected||!shown||document.hidden||host.hidden){v.pause();return}
+ if(!v.hasAttribute('src')){
+  v.style.opacity='0'
+  v.onplaying=()=>{v.style.opacity='1'}
+  v.muted=true
+  v.onerror=()=>{v.hidden=true}
+  v.src=v.dataset.loop
+ }
+ v.play().catch(()=>{})
+}
+const tileObserver=window.IntersectionObserver?new IntersectionObserver(entries=>{
+ for(const e of entries)animateTile(e.target,e.isIntersecting&&e.intersectionRatio>.08)
+},{threshold:[0,.08,.5]}):null
+function refreshTiles(){
+ tileObserver?.disconnect()
+ for(const v of s.querySelectorAll('video[data-loop]')){
+  if(tileObserver)tileObserver.observe(v)
+  else animateTile(v,true)
+ }
+}
+function shelf(list,row){
+ const title=shelfTitle(row)
+ const cards=list.map(n=>B('pick'+n,tileMedia(n)+'<strong>'+name(n)+'</strong>','tile',entry(n)[0]+' · '+name(n))).join('')
+ return '<div class=shelf><div class="between shelfTitle"><h2>'+title+'</h2>'+B('more'+row,list.length+' '+icon('right'),'text',L('Бәрін көру','Показать все','See all')+' · '+title)+'</div><div class=rail data-rail="'+row+'">'+cards+'</div></div>'
+}
+function blogNav(toggle){
+ return circ('earlier','left',L('Алдыңғы','Назад','Previous'))+(toggle||'<div class=slideNum>'+entry(i)[0]+' · '+L('Жақында','Скоро','Coming soon')+'</div>')+circ('later','right',L('Келесі','Далее','Next'))
+}
 const fav=new Set(), stack=[]
 let lang=D.goldLang, view='home', topic=4, i=groups[4][0], before=false, me=null, busy=false, error='', start
 let saving=Promise.resolve()
 const L=(kk,ru,en)=>({kk,ru,en})[lang]
-const name=n=>['Motion Pro',L('Инфографика','Инфографика','Infographics'),'Expert',L('Анимация','Анимация','Animation'),L('Дуэль','Дуэль','Duel'),L('Информ','Информ','Info'),L('Айна','Зеркало','Mirror')][n]
+const name=n=>entry(n)?L(...entry(n).slice(1,4)):['Motion Pro',L('Инфографика','Инфографика','Infographics'),'Expert',L('Анимация','Анимация','Animation'),L('Дуэль','Дуэль','Duel'),L('Информ','Информ','Info'),L('Айна','Зеркало','Mirror')][n]
 window.goldName=id=>ids.includes(id)?name(ids.indexOf(id)):null
 const topics=()=>L(['Өзім туралы','Кеңес беру','Салыстыру','Бетімді көрсетпей','Барлық стильдер'],['Рассказать о себе','Поделиться опытом','Сравнить варианты','Снять без лица','Все стили'],['Introduce myself','Share advice','Compare options','Stay off camera','All styles'])
 const subtitle=()=>L(['Оқырманмен танысу','Тәжірибе немесе талдау','Екі пікір немесе өнім','Дауыс пен анимация'],['Знакомство с подписчиками','Совет или короткий разбор','Два мнения или продукта','Только голос и анимация'],['Meet your audience','A tip or a short explanation','Two ideas or products','Voice and animation'])
-const desc=n=>L(['Негізгі сөздер субтитрде ерекшеленеді','Сөзді сызбалар мен сандар толықтырады','Студия жарығы және ірі тақырыптар','Дауысыңызға сай суреттер','Екі нұсқаны қатар салыстыру','Кеңестер мен таймер','Жұмсақ жарық пен шыны панельдер'],['Главные слова выделены в субтитрах','Схемы и цифры дополняют вашу речь','Студийный свет и крупные заголовки','История в рисунках под ваш голос','Две идеи рядом для сравнения','Советы в карточках с таймером','Мягкая подсветка и стеклянные панели'],['Captions highlight key words','Charts and numbers illustrate your point','Studio lighting and bold titles','Illustrations follow your voice','Compare two ideas side by side','Tip cards and a timer','Soft lighting and glass panels'])[n]
+const desc=n=>entry(n)?L(...entry(n).slice(4)):L(['Негізгі сөздер субтитрде ерекшеленеді','Сөзді сызбалар мен сандар толықтырады','Студия жарығы және ірі тақырыптар','Дауысыңызға сай суреттер','Екі нұсқаны қатар салыстыру','Кеңестер мен таймер','Жұмсақ жарық пен шыны панельдер'],['Главные слова выделены в субтитрах','Схемы и цифры дополняют вашу речь','Студийный свет и крупные заголовки','История в рисунках под ваш голос','Две идеи рядом для сравнения','Советы в карточках с таймером','Мягкая подсветка и стеклянные панели'],['Captions highlight key words','Charts and numbers illustrate your point','Studio lighting and bold titles','Illustrations follow your voice','Compare two ideas side by side','Tip cards and a timer','Soft lighting and glass panels'])[n]
 const tips=()=>L(['Менің атым … Мен … айналысамын. Блогымда … көрсетемін.','Бастаған кезде маған осы бір кеңес жетіспеді …','Екеуін де сынап көрдім. Біріншісі … үшін, екіншісі … үшін ыңғайлы.','Сіз … білдіңіз бе? Мысал келтірейін …'],['Меня зовут … Я занимаюсь … В этом блоге я покажу …','Когда я начинал, мне не хватало одного совета …','Я попробовал оба варианта. Первый подойдёт для …, второй для …','А вы знали, что …? Вот пример …'],['My name is … I work in … Here I’ll show you …','One tip I wish I had when I started is …','I tried both. The first works for … The second works for …','Did you know …? Here’s an example …'])[topic]
 const language=()=>B('languages',lang==='kk'?'KZ':lang.toUpperCase(),'glass circle language','Қазақша / Русский / English')
 const favorite=()=>circ('like','heart',L('Сақтау','Сохранить','Save'),fav.has(i)?'liked':'')
 const back=()=>circ('back','left',L('Артқа','Назад','Back'))
 const choose=()=>gold('upload',L('Стильді таңдау','Выбрать стиль','Use this style'))
 const profile=()=>L('Профиль','Профиль','Profile')
-const all=()=>gold('all',L('Барлық стильдерді көру','Смотреть все стили','Explore all styles'))
+const all=()=>groups[4].length?gold('all',sharedLabel()+' · '+groups[4].length):''
 const fail=()=>L('Қайта көріңіз','Попробуйте ещё раз','Please try again')
 const styleRow=n=>B('pick'+n,'<img alt="" src="'+poster(n)+'"><span><strong>'+name(n)+'</strong><small>'+desc(n)+'</small></span>'+icon('right'),'option glass')
 function home(){
@@ -78,7 +173,12 @@ function home(){
  const show=D.balance<=0||D.goldPaid||D.admin||me?.madeTotal>=2
  const account=show?B('profile',icon('person')+' '+profile()+' · '+D.balance,'black'):'<div class=fine>'+L('Қалған видео','Доступно видео','Videos left')+' · '+D.balance+'</div>'
  const admin=D.admin?'<div class=admin>'+B('admin',L('Әкімші','Админ-панель','Admin'),'text')+B('studio',L('Құралдар','Инструменты','Tools'),'text')+'</div>':''
- return waves(1)+'<div class=top>'+brand+'<div class=flex>'+tools+'</div></div><div class=pad><div class=intro><div class=eyebrow>'+L('Жаңа видео','Новое видео','New video')+'</div><h1>'+L('Бүгін не<br>түсіргіңіз келеді?','Что хотите<br>снять сегодня?','What would you<br>like to film?')+'</h1><p>'+L('Тақырыпты таңдаңыз, соған сай стильдерді көрсетеміз.','Выберите тему, чтобы увидеть подходящие стили.','Choose a topic to see matching styles.')+'</p></div>'+rows+'</div><div class=bottom>'+admin+account+all()+'</div>'
+ const quickStart=!shared&&groups[4].length&&!styles.slice(commonCount).some(v=>v&&!v.previewOnly)
+  ?gold('all',L('Монтажға дайын стильдер','Стили для монтажа','Ready to edit')+' · '+groups[4].length):''
+ const tabs='<div class="glass switch collectionTabs">'+B('blog',L('Блог стильдері','Для блога','Blog styles'),shared?'':'selected')+B('shared',sharedLabel(),shared?'selected':'')+'</div>'
+ const library='<div class=library><h1>'+L('Блог стилін таңдаңыз','Выберите стиль блога','Choose a blog style')+'</h1>'+shelves.map(shelf).join('')+'</div>'
+ const common='<div class=pad><div class=intro><h1>'+L('Не түсіргіңіз келеді?','Что хотите снять?','What will you film?')+'</h1></div>'+rows+all()+'</div>'
+ return waves(1)+'<div class=top>'+brand+'<div class=flex>'+tools+'</div></div>'+tabs+(shared?common:library)+'<div class=bottom>'+admin+account+quickStart+'</div>'
 }
 function carousel(){
  const list=groups[topic],pos=list.indexOf(i),len=list.length
@@ -94,21 +194,25 @@ function screen(){
  if(view==='carousel')return carousel()
  let x=''
  if(view==='languages')x='<h1>'+L('Тіл','Язык','Language')+'</h1>'+['kk','ru','en'].map((id,n)=>B('lang'+id,['Қазақша','Русский','English'][n]+(lang===id?' ✓':''),'option glass langlist')).join('')
+ if(view==='more0'||view==='more1'){
+  const row=Number(view.slice(-1))
+  x='<h1>'+shelfTitle(row)+'</h1>'+shelves[row].map(styleRow).join('')
+ }
  if(view==='saved')x='<h1>'+L('Таңдаулы','Избранное','Favorites')+'</h1>'+([...fav].map(styleRow).join('')||'<p>'+L('Стильді сақтау үшін жүрекшені басыңыз.','Нажмите на сердце, чтобы сохранить стиль.','Tap the heart to save a style.')+'</p>'+all())
  if(view==='tip')x='<h1>'+topics()[topic]+'</h1><div class="quote glass"><div class=eyebrow>'+L('Осылай бастаңыз','Начните так','Try this opening')+'</div><br>'+tips()+'</div>'+gold('back',L('Стильдерге өту','К стилям','Back to styles'))
- if(view==='help')x='<h1>'+L('Қалай бастаймын?','Как начать?','How to start')+'</h1><p>'+L('Тақырыпты таңдаңыз. Стильдерді жанға сырғытып көріңіз. Үлгіні басып, монтажға дейінгі және кейінгі видеоны салыстырыңыз.','Выберите тему. Листайте стили влево или вправо. Нажмите на пример и сравните видео до и после монтажа.','Choose a topic. Swipe to browse styles and tap a preview to compare the original with the edit.')+'</p><p>'+L('Стильді таңдаған соң файлды жүктеңіз. Дайын видео Telegram-ға келеді.','Выберите стиль и загрузите файл. Готовое видео придёт в Telegram.','Choose a style and upload your file. Your edit will arrive in Telegram.')+'</p>'+all()
+ if(view==='help')x='<h1>'+L('Қалай бастаймын?','Как начать?','How to start')+'</h1><p>'+L('Блог үлгісін ашып, «Бұрын» және «Кейін» арқылы салыстырыңыз. Жаңа үлгілер әзірге көруге арналған. Монтажға тапсырыс беру үшін «Ортақ стильдер» бөлімінен тақырып таңдаңыз.','Откройте пример и сравните «До» и «После». Новые стили пока доступны для просмотра. Для монтажа выберите тему в разделе «Общие стили».','Open a blog preview to compare Before and After. Blog styles are currently for preview. To make a video, pick a topic under Shared styles.')+'</p><p>'+L('Стильді таңдаған соң файлды жүктеңіз. Дайын видео Telegram-ға келеді.','Выберите стиль и загрузите файл. Готовое видео придёт в Telegram.','Choose a style and upload your file. Your edit will arrive in Telegram.')+'</p>'+all()
  if(view==='detail'){
-  const item=styles[i],kind=before?'before':'after'
-  const still=item[kind]?demoUrl(item.id,kind+'.jpg'):poster(i)
+  const item=styles[i]||{},kind=before?'before':'after'
+  const still=item[kind]&&(!entry(i)||blogClips.has(item.id))?previewURL(i,kind,'jpg'):poster(i)
   const media=item[kind]
-    ? '<video class="focus" controls playsinline preload="metadata" poster="'+still+'" src="'+demoUrl(item.id,kind+'.mp4')+'"></video>'
+    ? '<video class="focus" controls playsinline preload="metadata" poster="'+still+'" src="'+previewURL(i,kind,'mp4')+'"></video>'
     : '<img class="focus" alt="'+name(i)+'" src="'+still+'">'
   const toggle=item.before&&item.after
     ? '<div class="glass switch">'+B('before',L('Бұрын','До','Before'),before?'selected':'')+B('after',L('Кейін','После','After'),!before?'selected':'')+'</div>'
     : ''
   return '<div class="player"><div class="playerHead">'+back()+'<div><h1>'+name(i)+'</h1><p>'+desc(i)+'</p></div>'+favorite()+'</div>'
     +'<div class="cinema"><img class="ambient" alt="" src="'+still+'">'+media+'</div>'
-    +'<div class="playerFoot">'+toggle+choose()+'</div></div>'
+    +'<div class="playerFoot">'+(entry(i)&&(!item.id||item.previewOnly)?blogNav(toggle):toggle+choose())+'</div></div>'
  }
  if(view==='profile'){
   const plan=x=>lang==='en'?({mini:'Mini',start:'Start',pro:'Pro',premium:'Premium'}[x.id]||x.name):x.name
@@ -116,14 +220,23 @@ function screen(){
  }
  return waves(1)+'<div class=overlay><div class=between>'+back()+brand+(view==='detail'?favorite():view==='languages'?'<span></span>':language())+'</div>'+x+'</div>'
 }
-function draw(){
- s.querySelector('video')?.pause()
+function draw(resume){
+ tileObserver?.disconnect()
+ for(const v of s.querySelectorAll('video'))v.pause()
+ if(s.querySelector('.collectionTabs'))offsets[s.querySelector('.selected').dataset.a]=host.scrollTop
+ for(const rail of s.querySelectorAll('.rail'))offsets[rail.dataset.rail]=rail.scrollLeft
  host.classList.toggle('preview',view==='detail')
  s.innerHTML=screen()+(error?'<div class="previewError">'+esc(error)+'</div>':'')
- host.scrollTop=0
+ host.scrollTop=view==='home'?(offsets[shared?'shared':'blog']||0):0
+ for(const rail of s.querySelectorAll('.rail'))rail.scrollLeft=offsets[rail.dataset.rail]||0
+ refreshTiles()
  // Sample only a tiny copy for the margins. The original video remains uncropped.
  const video=s.querySelector('.cinema video')
  if(video){
+  if(resume){
+   video.currentTime=resume.time
+   if(resume.playing)video.play().catch(()=>{})
+  }
   const ambient=document.createElement('canvas')
   ambient.width=36;ambient.height=64;ambient.className='ambient'
   const ctx=ambient.getContext('2d')
@@ -158,21 +271,28 @@ window.goldFailure=r=>{
 async function act(q){
  if(busy)return
  error=''
- const n=Number(q.slice(-1)),list=groups[topic]
- if(q==='languages')go(q)
+ const n=Number(q.match(/\d+$/)?.[0]),list=groups[topic]
+ if(q==='blog'||q==='shared'){shared=q==='shared';stack.length=0;view='home'}
+ else if(q==='earlier'||q==='later'){
+  const rail=shelves.find(a=>a.includes(i))
+  i=rail[(rail.indexOf(i)+(q==='earlier'?-1:1)+rail.length)%rail.length]
+  before=false
+ }
+ else if(q==='languages')go(q)
  else if(q.startsWith('lang')){
   lang=q.slice(4);localize();pop()
   const selected=lang
   saving=saving.then(()=>api('/api/gold/language',{token:D.token,lang:selected})).then(r=>{if(!r.ok&&selected===lang){error=fail();draw()}})
  }else if(q==='profile')return account()
  else if(q==='admin'&&D.admin)return openAdmin()
- else if(q==='studio'&&D.admin){if(typeof enterStudio==='function')enterStudio();host.hidden=true;studio.hidden=false;stop();return}
+ else if(q==='studio'&&D.admin){if(typeof enterStudio==='function')enterStudio();for(const v of s.querySelectorAll('video'))v.pause();host.hidden=true;studio.hidden=false;stop();return}
  else if(q.startsWith('pay')){
   busy=true
   await saving
   const r=await api('/api/tariff',{token:D.token,id:D.tariffs[Number(q.slice(3))].id})
   busy=false;payResult(r);return
  }else if(q==='upload'){
+  if(!styles[i]||styles[i].previewOnly)return
   if(D.balance<=0)return account()
   s.querySelector('video')?.pause()
   busy=true
@@ -180,10 +300,15 @@ async function act(q){
   return
  }else if(q==='home'){stack.length=0;view='home'}
  else if(q==='all'||q.startsWith('topic')){
-  stack.length=0;topic=q==='all'?4:n;i=groups[topic][0];view='carousel'
+  stack.length=0;shared=true;topic=q==='all'?4:n;i=groups[topic][0];view='carousel'
  }else if(q==='prev'||q==='next'||q.startsWith('dot')){
   i=q.startsWith('dot')?n:list[(list.indexOf(i)+(q==='prev'?-1:1)+list.length)%list.length]
- }else if(q==='before'||q==='after')before=q==='before'
+ }else if(q==='before'||q==='after'){
+  if(before===(q==='before'))return
+  const v=s.querySelector('.cinema video')
+  before=q==='before'
+  return draw(v&&entry(i)?{time:v.currentTime,playing:!v.paused}:null)
+ }
  else if(q==='like'){
   fav.has(i)?fav.delete(i):fav.add(i)
   s.querySelector('[data-a=like]').classList.toggle('liked',fav.has(i));return
@@ -212,14 +337,15 @@ body.goldMode .pg .pnTile b,body.goldMode .pg h4{color:#f1ce92}
 `
 const studio=document.createElement('button')
 studio.id='goldReturn';studio.textContent='‹ Reels';studio.hidden=true
-studio.onclick=()=>{stop();showPod(false);document.body.classList.remove('studioOpen');host.hidden=false;studio.hidden=true}
+studio.onclick=()=>{stop();showPod(false);document.body.classList.remove('studioOpen');host.hidden=false;studio.hidden=true;refreshTiles()}
 localize();draw()
 document.head.append(theme)
 document.body.classList.add('goldMode')
 $('app').append(host)
 if(D.admin)$('app').append(studio)
 document.addEventListener('visibilitychange',async()=>{
- if(document.hidden){s.querySelector('video')?.pause();return}
+ if(document.hidden){for(const v of s.querySelectorAll('video'))v.pause();return}
+ refreshTiles()
  if(view==='home'||view==='profile'){
   const r=await api('/api/profile',{token:D.token})
   if(r.ok&&(view==='home'||view==='profile')){me=r.me;D.balance=me.left;draw()}
