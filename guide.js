@@ -18,6 +18,26 @@
   const talk = (extra = [], title = OWN) => ({t: title, chips: [TALL, LIM, VOICE, ANY, ...extra], no: [NOPHOTO, NOMUTE], lim: "max", f: "s1"});
 
   window.GUIDES = {
+    blog2_m01: {steps: [talk()], result: {kk: "Қою әріп, алтын екпін. Түс видеоңызға сай түзетіледі.", ru: "Крупный шрифт и золото. Цвет подстраивается под видео.", en: "Bold gold accents. Color adjusts to your video."}},
+    blog2_m02: {steps: [talk()], result: {kk: "Жасыл маркер сөзбен ілеседі. Түс видеоңызға сай түзетіледі.", ru: "Лаймовый маркер по словам. Цвет подстраивается под видео.", en: "Lime word tracking. Color adjusts to your video."}},
+    blog2_m03: {steps: [talk()], result: {kk: "Ақшыл қағаз, қызыл жиек. Түс видеоңызға сай түзетіледі.", ru: "Бумага с красным краем. Цвет подстраивается под видео.", en: "Paper and red trim. Color adjusts to your video."}},
+    blog2_m04: {steps: [talk()], result: {kk: "Жұмсақ өрік реңкі. Түс видеоңызға сай түзетіледі.", ru: "Мягкий абрикосовый акцент. Цвет подстраивается под видео.", en: "Soft apricot highlights. Color adjusts to your video."}},
+    blog2_m05: {steps: [talk()], result: {kk: "Сол жақтағы жіңішке сызық. Түс видеоңызға сай түзетіледі.", ru: "Строка слева с подчёркиванием. Цвет подстраивается под видео.", en: "Left-aligned fine rule. Color adjusts to your video."}},
+    blog2_m06: {steps: [talk()], result: {kk: "Қою көк фонда мыс реңкі. Түс видеоңызға сай түзетіледі.", ru: "Медь на тёмно-синем. Цвет подстраивается под видео.", en: "Copper on navy. Color adjusts to your video."}},
+    blog2_m07: {steps: [talk()], result: {kk: "Көк сызық сөзбен жылжиды. Түс видеоңызға сай түзетіледі.", ru: "Голубая линия за речью. Цвет подстраивается под видео.", en: "Blue word underline. Color adjusts to your video."}},
+    blog2_m08: {steps: [talk()], result: {kk: "Көлбеу қаріп, жұқа сызық. Түс видеоңызға сай түзетіледі.", ru: "Курсив и тонкая линия. Цвет подстраивается под видео.", en: "Italic with a fine rule. Color adjusts to your video."}},
+    blog2_m09: {steps: [talk()], result: {kk: "Сары маркер, ірі әріптер. Түс видеоңызға сай түзетіледі.", ru: "Жёлтый маркер и прописные. Цвет подстраивается под видео.", en: "Yellow marker in caps. Color adjusts to your video."}},
+    blog2_m10: {steps: [talk()], result: {kk: "Көгілдір екпін, анық әріптер. Түс видеоңызға сай түзетіледі.", ru: "Чёткий шрифт с бирюзой. Цвет подстраивается под видео.", en: "Crisp turquoise type. Color adjusts to your video."}},
+    blog2_w01: {steps: [talk()], result: {kk: "Кітап қарпі, алтын сызық. Түс видеоңызға сай түзетіледі.", ru: "Книжный шрифт, золотая черта. Цвет подстраивается под видео.", en: "Book type and a gold rule. Color adjusts to your video."}},
+    blog2_w02: {steps: [talk()], result: {kk: "Қолтаңба, нәзік қызғылт түс. Түс видеоңызға сай түзетіледі.", ru: "Рукопись в розовых тонах. Цвет подстраивается под видео.", en: "Rose handwriting. Color adjusts to your video."}},
+    blog2_w03: {steps: [talk()], result: {kk: "Күлгін жиек, ашық мәтін. Түс видеоңызға сай түзетіледі.", ru: "Сиреневый край и светлый текст. Цвет подстраивается под видео.", en: "Lilac edge and light type. Color adjusts to your video."}},
+    blog2_w04: {steps: [talk()], result: {kk: "Ақшыл фонда қоңыр жазу. Түс видеоңызға сай түзетіледі.", ru: "Тёмный текст на кремовом. Цвет подстраивается под видео.", en: "Dark type on cream. Color adjusts to your video."}},
+    blog2_w05: {steps: [talk()], result: {kk: "Биік әріптер, жылы екпін. Түс видеоңызға сай түзетіледі.", ru: "Высокие буквы и тёплый акцент. Цвет подстраивается под видео.", en: "Tall warm lettering. Color adjusts to your video."}},
+    blog2_w06: {steps: [talk()], result: {kk: "Бал түсті маркер. Түс видеоңызға сай түзетіледі.", ru: "Медовый маркер. Цвет подстраивается под видео.", en: "Honey marker. Color adjusts to your video."}},
+    blog2_w07: {steps: [talk()], result: {kk: "Жалбыз түсті сызық. Түс видеоңызға сай түзетіледі.", ru: "Мятное подчёркивание. Цвет подстраивается под видео.", en: "Mint underline. Color adjusts to your video."}},
+    blog2_w08: {steps: [talk()], result: {kk: "Жұмсақ көлбеу әріп. Түс видеоңызға сай түзетіледі.", ru: "Мягкий курсив. Цвет подстраивается под видео.", en: "Gentle italics. Color adjusts to your video."}},
+    blog2_w09: {steps: [talk()], result: {kk: "Жасыл фонда ірі әріптер. Түс видеоңызға сай түзетіледі.", ru: "Прописные на зелёном. Цвет подстраивается под видео.", en: "Caps on deep green. Color adjusts to your video."}},
+    blog2_w10: {steps: [talk()], result: {kk: "Сол жақтағы кітап мәтіні. Түс видеоңызға сай түзетіледі.", ru: "Книжная строка слева. Цвет подстраивается под видео.", en: "Left-aligned book type. Color adjusts to your video."}},
     motion_pro: {steps: [talk()], result: {kk: "Сөзіңіз әдемі жазумен, шыны терезелер дыбыспен шығады", ru: "Красивые надписи и стеклянные окна под ваш голос", en: "Captions and glass panels follow your voice"}},
     explainer: {steps: [talk([{kk: "🗣 Түсіндіріп сөйлеңіз", ru: "🗣 Объясняйте", en: "🗣 Explain a topic"}])],
                 result: {kk: "Сіз кішкентай терезеде, қасында тірі инфографика", ru: "Вы в окошке, рядом живая инфографика", en: "You appear next to animated infographics"}},
@@ -73,6 +93,8 @@
 #pgGuide .greel{position:relative;height:100%;aspect-ratio:9/16;max-width:34%;border-radius:11px;overflow:hidden;background:#000;flex:none}
 #pgGuide .greel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
 #pgGuide .greel img.on{opacity:1}
+#pgGuide .grow:has(.greel img[src*="blog2_"]){container-type:size}
+#pgGuide .grow:has(.greel img[src*="blog2_"]) .greel{height:auto;width:min(39cqw,56.25cqh);max-width:39%;align-self:center;aspect-ratio:9/16}
 #pgGuide .greel .gtag{position:absolute;left:4px;top:4px;z-index:2;font-size:8.5px;font-weight:800;background:rgba(0,0,0,.6);border-radius:999px;padding:2px 6px}
 #pgGuide .greel .gdots{position:absolute;left:0;right:0;bottom:4px;z-index:2;display:flex;gap:2px;justify-content:center}
 #pgGuide .greel .gdots i{width:8px;height:2px;border-radius:2px;background:rgba(255,255,255,.35)}

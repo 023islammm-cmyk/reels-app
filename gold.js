@@ -68,33 +68,31 @@ const icon=x=>'<svg viewBox="0 0 24 24" fill="'+(x==='logo'?'currentColor':'none
 const s=root.querySelector('section')
 const ids=['motion_pro','explainer','expert','animation','duel','inform','zerkalo']
 // Blog entries stay read-only until the server offers the corresponding style.
-const blog=[
- ['M01','Алтын шынжыр','Золотая цепь','Gold chain','Көлемді металл мен алтын әріптер','Объёмный металл и золотые буквы','Sculpted metal and gold lettering'],
- ['M02','Жылдамдық','Скорость','Speed','Жарыс ырғағымен қозғалатын сөздер','Текст в ритме гонки','Type that races across the frame'],
- ['M03','Бірінші бет','Первая полоса','Front page','Газет бағандары мен портреттер','Газетные колонки и портреты','Newsprint columns and portraits'],
- ['M04','Винил','Винил','Vinyl','Пластинка мен дауыс толқыны','Пластинка и звуковая волна','Spinning vinyl and voice waves'],
- ['M05','Қараңғы бөлме','Фотоплёнка','Darkroom','Фотопленка мен жарық шағылысы','Плёнка и блики света','Film strips and light leaks'],
- ['M06','Модуль','Модуль','Module','Қабатталып жиналатын 3D пішіндер','Трёхмерные блоки по слоям','3D blocks stack in layers'],
- ['M07','Жүктелуде','Загрузка','Loading','Экрандағы терезелер мен курсор','Окна интерфейса и курсор','Desktop windows and a cursor'],
- ['M08','Бағыт','Маршрут','Route','Картада сызылатын жол','Линия пути на карте','A route traced across a map'],
- ['M09','Келесі деңгей','Новый уровень','Level up','Пиксельдер мен ойын белгілері','Пиксельная графика и игровые значки','Pixel art and game icons'],
- ['M10','Орбита','Орбита','Orbit','Жарық нүктелер мен орбиталар','Светящиеся точки и орбиты','Glowing dots and orbits'],
- ['W01','Мұқаба','Обложка','Cover','Журнал беттері мен көлбеу қаріп','Журнальные развороты и курсив','Magazine spreads and italic type'],
- ['W02','Сиямен','Чернила','Ink','Қолмен салынған гүлдер','Цветы, нарисованные от руки','Hand-drawn flowers'],
- ['W03','Диалог','Диалог','Dialogue','Мөлдір хабарламалар','Полупрозрачные сообщения','Translucent chat bubbles'],
- ['W04','Бір сәт','Мгновение','Snapshot','Күнделік беттері мен фотолар','Дневник и моментальные фото','A diary of instant photos'],
- ['W05','Сахна','Сцена','Stage','Шымылдық пен сахна жарығы','Занавес и свет софитов','Velvet curtains and spotlights'],
- ['W06','Поп-арт','Поп-арт','Pop art','Комикс кадрлары мен жарқын сөздер','Кадры комикса и яркие слова','Comic panels and vivid type'],
- ['W07','Студия','Студия','Studio','Дауысқа ілесетін дыбыс шкаласы','Шкала звука в такт голосу','Audio meters react to speech'],
- ['W08','Қағаз қанат','Бумажные крылья','Paper wings','Пастель реңктері мен қағаз құстар','Пастельные тона и бумажные птицы','Pastel ribbons and paper birds'],
- ['W09','Репетиция','Репетиция','Rehearsal','Секундомер мен жақын кадрлар','Секундомер и крупные планы','Stopwatch and close-ups'],
- ['W10','Баспа','Печатная машинка','Typewriter','Қағазға басылған негізгі ойлар','Главные мысли на бумаге','Key ideas typed on paper']
-]
+const blog=[["M01", "Жылы сөз", "Тёплые слова", "Warm words", "Қою әріп, алтын екпін", "Крупный шрифт и золото", "Bold gold accents"],
+ ["M02", "Қимыл", "Движение", "Movement", "Жасыл маркер сөзбен ілеседі", "Лаймовый маркер по словам", "Lime word tracking"],
+ ["M03", "Бірінші бет", "Первая страница", "Front page", "Ақшыл қағаз, қызыл жиек", "Бумага с красным краем", "Paper and red trim"],
+ ["M04", "Дауыс", "Голос", "Voice", "Жұмсақ өрік реңкі", "Мягкий абрикосовый акцент", "Soft apricot highlights"],
+ ["M05", "Кідіріс", "Пауза", "Pause", "Сол жақтағы жіңішке сызық", "Строка слева с подчёркиванием", "Left-aligned fine rule"],
+ ["M06", "Уақыт өлшемі", "Мера времени", "Time scale", "Қою көк фонда мыс реңкі", "Медь на тёмно-синем", "Copper on navy"],
+ ["M07", "Іспен көрсету", "На деле", "In action", "Көк сызық сөзбен жылжиды", "Голубая линия за речью", "Blue word underline"],
+ ["M08", "Өнеге", "Пример", "Example", "Көлбеу қаріп, жұқа сызық", "Курсив и тонкая линия", "Italic with a fine rule"],
+ ["M09", "Қайталап көр", "Повтори", "Repeat", "Сары маркер, ірі әріптер", "Жёлтый маркер и прописные", "Yellow marker in caps"],
+ ["M10", "Бір сәт", "Момент", "A moment", "Көгілдір екпін, анық әріптер", "Чёткий шрифт с бирюзой", "Crisp turquoise type"],
+ ["W01", "Орта", "Окружение", "Circle", "Кітап қарпі, алтын сызық", "Книжный шрифт, золотая черта", "Book type and a gold rule"],
+ ["W02", "Сиямен", "Чернила", "Ink", "Қолтаңба, нәзік қызғылт түс", "Рукопись в розовых тонах", "Rose handwriting"],
+ ["W03", "Диалог", "Диалог", "Dialogue", "Күлгін жиек, ашық мәтін", "Сиреневый край и светлый текст", "Lilac edge and light type"],
+ ["W04", "Үйдегі тәртіп", "Порядок дома", "Home routine", "Ақшыл фонда қоңыр жазу", "Тёмный текст на кремовом", "Dark type on cream"],
+ ["W05", "Жеке тәжірибе", "Личный опыт", "My story", "Биік әріптер, жылы екпін", "Высокие буквы и тёплый акцент", "Tall warm lettering"],
+ ["W06", "Сатира", "Сатира", "Satire", "Бал түсті маркер", "Медовый маркер", "Honey marker"],
+ ["W07", "Асүй", "Кухня", "Kitchen", "Жалбыз түсті сызық", "Мятное подчёркивание", "Mint underline"],
+ ["W08", "Ішкі дауыс", "Внутренний голос", "Inner voice", "Жұмсақ көлбеу әріп", "Мягкий курсив", "Gentle italics"],
+ ["W09", "Үш әңгіме", "Три истории", "Three stories", "Жасыл фонда ірі әріптер", "Прописные на зелёном", "Caps on deep green"],
+ ["W10", "Баспа", "Печать", "Print", "Сол жақтағы кітап мәтіні", "Книжная строка слева", "Left-aligned book type"]]
 const commonCount=ids.length
-ids.push(...blog.map(([code])=>'blog_'+code.toLowerCase()))
+ids.push(...blog.map(([code])=>'blog2_'+code.toLowerCase()))
 // Demo media are independently available from the list of orderable styles.
 const blogSources={"M01": 1, "M02": 2, "M03": 3, "M04": 1, "M05": 1, "M06": 3, "M07": 2, "M08": 3, "M09": 2, "M10": 3, "W01": 5, "W02": 9, "W03": 4, "W04": 6, "W05": 8, "W06": 4, "W07": 7, "W08": 9, "W09": 5, "W10": 8}
-const blogClips=new Set(Object.keys(blogSources).map(code=>'blog_'+code.toLowerCase()))
+const blogClips=new Set(Object.keys(blogSources).map(code=>'blog2_'+code.toLowerCase()))
 function previewURL(n,kind,ext){
  const source=blogSources[entry(n)?.[0]]
  return demoUrl(source&&kind==='before'?'blog_source'+source:ids[n],kind+'.'+ext)
@@ -108,7 +106,7 @@ const shelves=['M','W'].map(letter=>blog.flatMap(([code],n)=>code[0]===letter?[c
 const entry=n=>blog[n-commonCount]
 function poster(n){
  const code=entry(n)?.[0],base=HOSTED?'guide/':'/app/guide/'
- return code?base+'blog_'+code[0].toLowerCase()+'/r_'+(Number(code.slice(1))-1)+'.jpg'
+ return code?base+'blog2_'+code[0].toLowerCase()+'/r_'+(Number(code.slice(1))-1)+'.jpg'
             :base+ids[n]+'/r_'+[3,3,2,1,3,0,4][n]+'.jpg'
 }
 let shared=false
@@ -200,7 +198,7 @@ function screen(){
  }
  if(view==='saved')x='<h1>'+L('Таңдаулы','Избранное','Favorites')+'</h1>'+([...fav].map(styleRow).join('')||'<p>'+L('Стильді сақтау үшін жүрекшені басыңыз.','Нажмите на сердце, чтобы сохранить стиль.','Tap the heart to save a style.')+'</p>'+all())
  if(view==='tip')x='<h1>'+topics()[topic]+'</h1><div class="quote glass"><div class=eyebrow>'+L('Осылай бастаңыз','Начните так','Try this opening')+'</div><br>'+tips()+'</div>'+gold('back',L('Стильдерге өту','К стилям','Back to styles'))
- if(view==='help')x='<h1>'+L('Қалай бастаймын?','Как начать?','How to start')+'</h1><p>'+L('Блог үлгісін ашып, «Бұрын» және «Кейін» арқылы салыстырыңыз. Жаңа үлгілер әзірге көруге арналған. Монтажға тапсырыс беру үшін «Ортақ стильдер» бөлімінен тақырып таңдаңыз.','Откройте пример и сравните «До» и «После». Новые стили пока доступны для просмотра. Для монтажа выберите тему в разделе «Общие стили».','Open a blog preview to compare Before and After. Blog styles are currently for preview. To make a video, pick a topic under Shared styles.')+'</p><p>'+L('Стильді таңдаған соң файлды жүктеңіз. Дайын видео Telegram-ға келеді.','Выберите стиль и загрузите файл. Готовое видео придёт в Telegram.','Choose a style and upload your file. Your edit will arrive in Telegram.')+'</p>'+all()
+ if(view==='help')x='<h1>'+L('Қалай бастаймын?','Как начать?','How to start')+'</h1><p>'+L('Блог үлгісін ашып, «Бұрын» және «Кейін» арқылы салыстырыңыз.','Откройте пример и сравните «До» и «После».','Open a blog preview to compare Before and After.')+'</p><p>'+L('Стильді таңдаған соң файлды жүктеңіз. Дайын видео Telegram-ға келеді.','Выберите стиль и загрузите файл. Готовое видео придёт в Telegram.','Choose a style and upload your file. Your edit will arrive in Telegram.')+'</p>'+all()
  if(view==='detail'){
   const item=styles[i]||{},kind=before?'before':'after'
   const still=item[kind]&&(!entry(i)||blogClips.has(item.id))?previewURL(i,kind,'jpg'):poster(i)
@@ -320,9 +318,9 @@ async function act(q){
 s.onclick=e=>{const b=e.target.closest('[data-a]');if(b){haptic();act(b.dataset.a)}}
 s.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true})
 s.addEventListener('touchend',e=>{
- if(!start||view!=='carousel')return
+ if(!start||!(view==='carousel'||(view==='detail'&&entry(i))))return
  const end=e.changedTouches[0],dx=start.clientX-end.clientX,dy=start.clientY-end.clientY
- if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy))act(dx>0?'next':'prev')
+ if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy))act(view==='detail'?(dx>0?'later':'earlier'):(dx>0?'next':'prev'))
  start=null
 },{passive:true})
 const theme=document.createElement('style')
