@@ -67,13 +67,17 @@ h1.head.sub{margin:10px 20px 19px}
 .arrow svg{width:17px;height:17px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .v3{grid-template-columns:1fr 1fr;gap:11px}
-.v3 .group{display:flex;align-items:end;height:clamp(185px,33dvh,300px);padding:14px}
+.v3 .group{display:flex;align-items:end;height:clamp(168px,25dvh,258px);padding:14px}
 .v3 .cover{position:absolute;inset:0;z-index:-2}
 .v3 .cover:after{background:linear-gradient(transparent 34%,#111114dd 64%,#0b0b0cf7 95%);box-shadow:none}
 .v3 .number{margin-top:5px}
-.v3 .group.premium{grid-column:span 2;height:clamp(150px,26dvh,230px);align-items:center;padding:0 18px;background:linear-gradient(100deg,#413426,#1f1c1b 45%,#211f20)}
-.v3 .premium .copy{width:51%}
-.v3 .premium .name{font-size:clamp(17px,5.5cqw,24px)}
+.v3 .group.premium{grid-column:span 2;height:clamp(140px,19dvh,203px);align-items:center;padding:0 18px;background:linear-gradient(100deg,#413426,#1f1c1b 45%,#211f20)}
+.v3 .premium .copy{width:54%}
+.v3 .group:not(.premium) .cover img,.v3 .group:not(.premium) .cover video{object-position:center top}
+.v3 .group[data-a="more3"]{background:linear-gradient(105deg,#302d28,#17191c 49%,#15191f)}
+.v3 .group[data-a="more3"] .cover:after{background:linear-gradient(90deg,#18191c 0%,#18191c85 22%,transparent 60%),linear-gradient(transparent 74%,#0009)}
+.v3 .group[data-a="more3"] .cover img,.v3 .group[data-a="more3"] .cover video{object-position:center 34%}
+.v3 .premium .name{font-size:clamp(16px,5.1cqw,22px)}
 .v3 .premium .cover{left:43%}
 .v3 .premium .cover:after{background:linear-gradient(90deg,#201c1a 0%,#201c1a7a 20%,transparent 64%),linear-gradient(transparent 70%,#0009)}
 .v3 .premium .cover img,.v3 .premium .cover video{object-position:center 40%}
@@ -125,11 +129,21 @@ const blog=[["M01", "Жылы сөз", "Тёплые слова", "Warm words", 
  ["W08", "Ішкі дауыс", "Внутренний голос", "Inner voice", "Жұмсақ көлбеу әріп", "Мягкий курсив", "Gentle italics"],
  ["W09", "Үш әңгіме", "Три истории", "Three stories", "Жасыл фонда ірі әріптер", "Прописные на зелёном", "Caps on deep green"],
  ["W10", "Баспа", "Печать", "Print", "Сол жақтағы кітап мәтіні", "Книжная строка слева", "Left-aligned book type"],
- ["A11", "Інжу", "Жемчуг", "Pearl", "Інжу мен нәзік алтын жазу", "Жемчуг и золотые акценты", "Pearls and golden accents"], ["A12", "Ай сәулесі", "Лунный свет", "Moonlight", "Ай сәулесі мен жұмсақ көлбеу әріп", "Лунный свет и мягкий курсив", "Moonlight and soft italics"], ["A13", "Күнделік", "Дневник", "Diary", "Қағаз беті мен маржан түсті екпін", "Бумага и коралловые акценты", "Paper and coral accents"], ["A14", "Зәйтүн", "Олива", "Olive", "Зәйтүн жапырағы мен дөңгелек әріп", "Листья оливы и округлый шрифт", "Olive leaves and rounded type"], ["A15", "Көкжиек", "Горизонт", "Horizon", "Көгілдір сызықтар мен кеңістік", "Голубые линии и перспектива", "Blue lines and perspective"], ["A16", "Жібек", "Шёлк", "Silk", "Жібек иірімі мен жылы реңк", "Шёлковые линии и тёплый тон", "Silk ribbons and warm tones"], ["A17", "Жаңғырық", "Эхо", "Echo", "Күлгін толқындар мен анық жазу", "Сиреневые волны и чёткий текст", "Lilac ripples and crisp type"], ["A18", "Қанат", "Крылья", "Wings", "Қолтаңба мен көбелек қанаты", "Рукопись и крылья бабочки", "Handwriting and butterfly wings"], ["A19", "Сахна", "Сцена", "Stage", "Сахна жарығы мен биік әріп", "Свет сцены и высокий шрифт", "Spotlight and tall type"], ["A20", "Алтын жіп", "Золотая нить", "Gold thread", "Алтын жіп пен кітап қарпі", "Золотая нить и книжный шрифт", "Golden thread and book type"]]
+ ["A11", "Інжу", "Жемчуг", "Pearl", "Інжу мен нәзік алтын жазу", "Жемчуг и золотые акценты", "Pearls and golden accents"], ["A12", "Ай сәулесі", "Лунный свет", "Moonlight", "Ай сәулесі мен жұмсақ көлбеу әріп", "Лунный свет и мягкий курсив", "Moonlight and soft italics"], ["A13", "Күнделік", "Дневник", "Diary", "Қағаз беті мен маржан түсті екпін", "Бумага и коралловые акценты", "Paper and coral accents"], ["A14", "Зәйтүн", "Олива", "Olive", "Зәйтүн жапырағы мен дөңгелек әріп", "Листья оливы и округлый шрифт", "Olive leaves and rounded type"], ["A15", "Көкжиек", "Горизонт", "Horizon", "Көгілдір сызықтар мен кеңістік", "Голубые линии и перспектива", "Blue lines and perspective"], ["A16", "Жібек", "Шёлк", "Silk", "Жібек иірімі мен жылы реңк", "Шёлковые линии и тёплый тон", "Silk ribbons and warm tones"], ["A17", "Жаңғырық", "Эхо", "Echo", "Күлгін толқындар мен анық жазу", "Сиреневые волны и чёткий текст", "Lilac ripples and crisp type"], ["A18", "Қанат", "Крылья", "Wings", "Қолтаңба мен көбелек қанаты", "Рукопись и крылья бабочки", "Handwriting and butterfly wings"], ["A19", "Сахна", "Сцена", "Stage", "Сахна жарығы мен биік әріп", "Свет сцены и высокий шрифт", "Spotlight and tall type"], ["A20", "Алтын жіп", "Золотая нить", "Gold thread", "Алтын жіп пен кітап қарпі", "Золотая нить и книжный шрифт", "Golden thread and book type"],
+ ["P11", "Уақыт", "Время", "Time", "Сағат пен уақыт аралығы", "Часы и отрезки времени", "Clock and time spans"],
+ ["P12", "Астар", "Подтекст", "Subtext", "Кідіріс пен жауап екпіні", "Акцент на паузе и ответе", "Pauses and replies"],
+ ["P13", "Қимыл сызбасы", "Схема движения", "Action plan", "Әр қадамға жеке сызба", "Схемы действий по шагам", "Step-by-step diagrams"],
+ ["P14", "Ықпал", "Влияние", "Influence", "Ойларды жалғайтын сызықтар", "Связи между мыслями", "Links between ideas"],
+ ["P15", "Сөз бен іс", "Слово и дело", "Words and deeds", "Екі ойды қатар салыстыру", "Сопоставление двух идей", "Side-by-side contrast"],
+ ["P16", "Шежіре", "Хроника", "Chronicle", "Мұрағат қағазы мен сия", "Архивная бумага и чернила", "Archive paper and ink"],
+ ["P17", "Тәжірибе", "Эксперимент", "Experiment", "Сұрақ пен ойлану сәті", "Вопрос и пауза на размышление", "A question and time to reflect"],
+ ["P18", "Қаржы тілі", "Язык финансов", "Money matters", "Сома мен ақша қозғалысы", "Суммы и движение денег", "Amounts and money flow"],
+ ["P19", "Әкеге хат", "Письмо отцу", "Letter to Dad", "Қолжазба және ой екпіні", "Рукописные акценты", "Handwritten emphasis"],
+ ["P20", "Бір ауыз сөз", "Одно слово", "One word", "Тірек сөздің өзгеруі", "Смена ключевых слов", "Evolving keywords"]]
 const commonCount=ids.length
 ids.push(...blog.map(([code])=>'blog2_'+code.toLowerCase()))
 // Demo media are independently available from the list of orderable styles.
-const blogSources={"M01": 1, "M02": 2, "M03": 3, "M04": 1, "M05": 1, "M06": 3, "M07": 2, "M08": 3, "M09": 2, "M10": 3, "W01": 5, "W02": 9, "W03": 4, "W04": 6, "W05": 8, "W06": 4, "W07": 7, "W08": 9, "W09": 5, "W10": 8}
+const blogSources={"P11": 3, "P12": 1, "P13": 2, "P14": 3, "P15": 2, "P16": 3, "P17": 2, "P18": 1, "P19": 2, "P20": 1,"M01": 1, "M02": 2, "M03": 3, "M04": 1, "M05": 1, "M06": 3, "M07": 2, "M08": 3, "M09": 2, "M10": 3, "W01": 5, "W02": 9, "W03": 4, "W04": 6, "W05": 8, "W06": 4, "W07": 7, "W08": 9, "W09": 5, "W10": 8}
 const blogClips=new Set(blog.map(([code])=>'blog2_'+code.toLowerCase()))
 function previewURL(n,kind,ext){
  const source=blogSources[entry(n)?.[0]]
@@ -140,16 +154,16 @@ const styles=ids.map(id=>{
  return blogClips.has(id)?{...(live||{id,previewOnly:true}),before:true,after:true}:live
 })
 const groups=[[2,0,6],[1,5,0],[4,1],[3],Array.from({length:commonCount},(_,n)=>n)].map(group=>group.filter(n=>styles[n]))
-const shelves=['M','W','A'].map(letter=>blog.flatMap(([code],n)=>code[0]===letter?[commonCount+n]:[]))
+const shelves=['M','W','A','P'].map(letter=>blog.flatMap(([code],n)=>code[0]===letter?[commonCount+n]:[]))
 const entry=n=>blog[n-commonCount]
 function poster(n){
  const code=entry(n)?.[0],base=HOSTED?'guide/':'/app/guide/'
- return code?base+'blog2_'+code[0].toLowerCase()+'/r_'+(Number(code.slice(1))-(code[0]==='A'?11:1))+'.jpg'
+ return code?base+'blog2_'+code[0].toLowerCase()+'/r_'+(Number(code.slice(1))-('AP'.includes(code[0])?11:1))+'.jpg'
             :base+ids[n]+'/r_'+[3,3,2,1,3,0,4][n]+'.jpg'
 }
 let shared=false
 const offsets={}
-const shelfTitle=row=>row===2?L('Қыздарға арналған премиум дизайн','Премиум-дизайн для девушек','Premium design for women'):row?L('Қыздарға арналған','Для девушек','For women'):L('Ерлерге арналған','Для мужчин','For men')
+const shelfTitle=row=>row===3?L('Ерлерге арналған премиум дизайн','Премиум-дизайн для мужчин','Premium design for men'):row===2?L('Қыздарға арналған премиум дизайн','Премиум-дизайн для девушек','Premium design for women'):row?L('Қыздарға арналған','Для девушек','For women'):L('Ерлерге арналған','Для мужчин','For men')
 const sharedLabel=()=>L('Ортақ стильдер','Общие стили','Shared styles')
 function tileMedia(n){
  const cover='<img alt="" src="'+poster(n)+'">'
@@ -196,7 +210,7 @@ function refreshTiles(){
 }
 function shelf(list,row){
  const n=list[row===2?7:0],title=shelfTitle(row)
- return B('more'+row,'<span class=copy><span class=name>'+title+'</span><span class=number>'+list.length+L(' стиль',' стилей',' styles')+'</span></span><span class=cover data-previews="0">'+tileMedia(n)+'</span><span class=arrow>'+icon('right')+'</span>','group glass'+(row===2?' premium':''),title)
+ return B('more'+row,'<span class=copy><span class=name>'+title+'</span><span class=number>'+list.length+L(' стиль',' стилей',' styles')+'</span></span><span class=cover data-previews="0">'+tileMedia(n)+'</span><span class=arrow>'+icon('right')+'</span>','group glass'+(row>=2?' premium':''),title)
 }
 function gallery(row){
  const list=shelves[row]
@@ -263,7 +277,7 @@ function screen(){
  if(view==='carousel')return carousel()
  let x=''
  if(view==='languages')x='<h1>'+L('Тіл','Язык','Language')+'</h1>'+['kk','ru','en'].map((id,n)=>B('lang'+id,['Қазақша','Русский','English'][n]+(lang===id?' ✓':''),'option glass langlist')).join('')
- if(/^more[012]$/.test(view))return gallery(Number(view.slice(-1)))
+ if(/^more[0123]$/.test(view))return gallery(Number(view.slice(-1)))
  if(view==='saved')x='<h1>'+L('Таңдаулы','Избранное','Favorites')+'</h1>'+([...fav].map(styleRow).join('')||'<p>'+L('Стильді сақтау үшін жүрекшені басыңыз.','Нажмите на сердце, чтобы сохранить стиль.','Tap the heart to save a style.')+'</p>'+all())
  if(view==='tip')x='<h1>'+topics()[topic]+'</h1><div class="quote glass"><div class=eyebrow>'+L('Осылай бастаңыз','Начните так','Try this opening')+'</div><br>'+tips()+'</div>'+gold('back',L('Стильдерге өту','К стилям','Back to styles'))
  if(view==='help')x='<h1>'+L('Қалай бастаймын?','Как начать?','How to start')+'</h1><p>'+L('Блог үлгісін ашып, «Бұрын» және «Кейін» арқылы салыстырыңыз.','Откройте пример и сравните «До» и «После».','Open a blog preview to compare Before and After.')+'</p><p>'+L('Стильді таңдаған соң файлды жүктеңіз. Дайын видео Telegram-ға келеді.','Выберите стиль и загрузите файл. Готовое видео придёт в Telegram.','Choose a style and upload your file. Your edit will arrive in Telegram.')+'</p>'+all()
@@ -395,6 +409,7 @@ s.addEventListener('touchend',e=>{
 },{passive:true})
 const theme=document.createElement('style')
 theme.textContent=`
+body.goldMode #app:has(#goldHome:not([hidden])){overflow:clip}
 body.goldMode #pgGuide .gres,body.goldMode #pgGuide .gchip,body.goldMode #pgGuide .gttl{white-space:normal;overflow-wrap:anywhere;max-width:100%}
 body.goldMode #pgGuide .gside{overflow:auto}
 body.goldMode .pg,body.goldMode #pgGuide{background:radial-gradient(ellipse at 95% 5%,#464447,transparent 47%),#101113}

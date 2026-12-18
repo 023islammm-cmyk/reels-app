@@ -13,7 +13,7 @@ body:not(.studioOpen) #app #empty{visibility:visible}
 #launch:after{content:"";height:2px;margin-top:10px;background:linear-gradient(90deg,transparent,#f5d297,transparent)}
 </style>
 <script>
-const goldSource=location.pathname.replace(/\/$/,"")==="/app"?"/app/gold.js?v=7":"gold.js?v=7";
+const goldSource=location.pathname.replace(/\/$/,"")==="/app"?"/app/gold.js?v=8":"gold.js?v=8";
 const goldPreload=document.createElement("link");
 goldPreload.rel="preload";goldPreload.as="script";goldPreload.href=goldSource;
 document.head.append(goldPreload);
@@ -1091,7 +1091,7 @@ $("send").onclick = async () => {
 
 let GUIDEJS = null;
 function loadGuide() {
-  return GUIDEJS || (GUIDEJS = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "guide.js?v=4" : "/app/guide.js?v=4";
+  return GUIDEJS || (GUIDEJS = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "guide.js?v=5" : "/app/guide.js?v=5";
     sc.onload = ok; sc.onerror = () => { GUIDEJS = null; no(); }; document.body.append(sc); }));
 }
 // ---------- the client's own photos/logo + a short note (Nov 12); Duel needs all its videos
