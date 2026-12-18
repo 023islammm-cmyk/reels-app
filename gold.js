@@ -21,7 +21,7 @@ main{padding:20px 0}article{width:min(100%,390px)}.return{padding:11px 16px 11px
 .top{height:69px;flex:none;padding:0 16px}.top .flex{gap:7px}.circle{width:40px;height:40px}.language{font-size:13px;letter-spacing:.5px;color:var(--gold);width:46px}
 .bottom{position:static;margin:auto 17px 0;padding:14px 0 16px}.intro{margin:9px 0 16px}.intro h1{font-size:30px}.intro p{max-width:300px}.option{margin:9px 0;min-height:70px;padding:11px}.option small{font-size:12px}.option strong{font-size:15px}
 .stage{height:clamp(252px,40dvh,350px);margin-top:15px}.poster{height:100%;width:auto;aspect-ratio:207/332}.dots{margin:6px 0}.caption h2{font-size:24px}.bottom .gold{margin-top:9px}.tray .gold{margin:0}.tray{margin-top:8px}.actions{margin-bottom:0}.overlay{position:relative;flex:1;min-height:100%;background:#101013bb}.overlay h1{margin:17px 0 12px}
-.money{color:var(--gold);margin-left:auto;white-space:nowrap}.rowtext{flex:1}.langlist{padding:12px}.langlist b{color:var(--gold)}.balance{font-size:38px;color:var(--gold)}.admin{margin:8px auto;display:flex;gap:12px;justify-content:center}.admin button{min-height:35px}.num{white-space:nowrap}.bottom .black{height:44px}.error{padding:14px;color:#ffcf83}.catalog h1{font-size:23px}
+.money{color:var(--gold);margin-left:auto;white-space:nowrap}.rowtext{flex:1}.langlist{padding:12px}.langlist b{color:var(--gold)}.balance{font-size:38px;color:var(--gold)}.admin{margin:8px auto;display:flex;gap:12px;justify-content:center}.admin button{min-height:42px;border-radius:14px;padding:0 14px}.admin button:first-child{color:#241b0d;background:linear-gradient(105deg,#cba663,#ffe8b6);font-weight:700;flex:1}.admin button+button{border:1px solid #cba66355}.num{white-space:nowrap}.bottom .black{height:44px}.error{padding:14px;color:#ffcf83}.catalog h1{font-size:23px}
 @media(max-width:355px){.brand{font-size:18px}.brand svg{width:21px}.top{padding:0 10px}.top .flex{gap:5px}.option{padding:9px}.tray .circle{width:38px;height:38px}.tray .gold{font-size:13px}.actions{gap:14px}}
 /* Keep the source frame intact. The poster extends under any spare space. */
 :host(.preview){overflow:hidden;container-type:size}
@@ -175,7 +175,17 @@ const blog=[["M01", "Жылы сөз", "Тёплые слова", "Warm words", 
  ["J17", "Бордо", "Бордо", "Bordeaux", "Сән журналы мен шарап түсті екпін", "Модная обложка и бордовые акценты", "Fashion cover and burgundy accents"],
  ["J18", "Жұпаргүл", "Сирень", "Lilac", "Жұмсақ күлгін реңк пен жарық доғасы", "Лиловые тона и дуга света", "Lilac hues and a soft arc"],
  ["J19", "Даршын", "Корица", "Cinnamon", "Иілген жазу мен жылы реңктер", "Плавные буквы и тёплые оттенки", "Curved letters and warm tones"],
- ["J20", "Алтын ою", "Золотой узор", "Gold Filigree", "Алтын доға мен қазақы ою", "Золотая арка и казахский орнамент", "Gold arch and Kazakh ornament"]]
+ ["J20", "Алтын ою", "Золотой узор", "Gold Filigree", "Алтын доға мен қазақы ою", "Золотая арка и казахский орнамент", "Gold arch and Kazakh ornament"],
+ ["M11", "Кітап құны", "Ценность книги", "Book value", "Кино реңкі мен алтын тақырып", "Кинематографичный свет и золотой титр", "Amber film titles"],
+ ["M12", "Сөз бен іс", "Слово и дело", "Words and deeds", "Қозғалмалы ірі әріптер", "Крупная кинетическая типографика", "Giant kinetic type"],
+ ["M13", "Тартылыс", "Притяжение", "Gravity", "Жұлдыздар мен орбита", "Звёзды и орбита", "Stars and orbit"],
+ ["M14", "Әке ізі", "След отца", "Legacy", "Естелік пен кинопленка", "Архивная киноплёнка", "Archive film"],
+ ["M15", "Цифрлық егіз", "Цифровой двойник", "Digital twin", "Жарық сканері мен тор", "Световой сканер и сетка", "Scanning light and mesh"],
+ ["M16", "Миллион", "Миллион", "Million", "Көлемді сандар мен деректер", "Объёмные цифры и данные", "Numbers and data"],
+ ["M17", "Ана", "Мама", "Mother", "Ақ-қара портрет пен күміс әріп", "Монохром и серебро", "Monochrome and silver"],
+ ["M18", "Сахна", "Сцена", "Stage", "Сахна жарығы мен перде", "Театральный свет и занавес", "Spotlight and curtains"],
+ ["M19", "Тұлға", "Личность", "Portrait", "Журнал беті мен қызыл екпін", "Журнальная полоса с красным акцентом", "Magazine layout with scarlet accents"],
+ ["M20", "Тереңдік", "Глубина", "Depth", "Кеңістікке енетін жазу", "Текст с эффектом глубины", "Perspective titles"]]
 const commonCount=ids.length
 ids.push(...blog.map(([code])=>'blog2_'+code.toLowerCase()))
 // Demo media are independently available from the list of orderable styles.
@@ -199,12 +209,12 @@ function poster(n){
 }
 let shared=false
 const offsets={}
-const shelfTitle=row=>row===4?L('Қыздарға арналған эстетикалық блог','Эстетичный блог для девушек','Aesthetic blog for women'):row===3?L('Ерлерге арналған премиум дизайн','Премиум-дизайн для мужчин','Premium design for men'):row===2?L('Қыздарға арналған премиум дизайн','Премиум-дизайн для девушек','Premium design for women'):row?L('Қыздарға арналған','Для девушек','For women'):L('Ерлерге арналған','Для мужчин','For men')
+const shelfTitle=row=>row===4?L('Қыздарға арналған эстетикалық блог','Эстетичный блог для девушек','Aesthetic blog for women'):row===3?L('Ерлерге арналған премиум дизайн','Премиум-дизайн для мужчин','Premium design for men'):row===2?L('Қыздарға арналған премиум дизайн','Премиум-дизайн для девушек','Premium design for women'):row?L('Қыздарға арналған','Для девушек','For women'):L('Ерлерге арналған блог','Мужской блог','Men’s blog')
 const sharedLabel=()=>L('Ортақ стильдер','Общие стили','Shared styles')
 function tileMedia(n,trailer=false){
  const cover='<img alt="" src="'+poster(n)+'">'
  if(!blogClips.has(ids[n]))return cover
- return cover+'<video muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture data-loop="'+demoUrl(trailer?'blog2_j_trailer':ids[n]+'_loop','after.mp4')+'"></video>'
+ return cover+'<video muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture data-loop="'+demoUrl(trailer?(entry(n)?.[0][0]==='M'?'blog2_m_trailer':'blog2_j_trailer'):ids[n]+'_loop','after.mp4')+'"></video>'
 }
 // Only the visible row's current preview is active. Keep the poster if autoplay is unavailable.
 let rotation=0, timer=0, observer
@@ -219,10 +229,10 @@ function refreshTiles(){
   const videos=[...row.querySelectorAll('video[data-loop]')]
   // The film contains one continuous three-second segment per style.
   // If autoplay is blocked, keep the ten matching covers rotating too.
-  const feature=row.closest('[data-a="more4"]')
+  const feature=row.closest('[data-a="more4"],[data-a="more0"]')
   if(feature&&visible.has(row)){
    const img=row.querySelector('img')
-   const list=shelves[4]
+   const list=feature.dataset.a==='more0'?shelves[0].slice(10):shelves[4]
    if(videos[0].paused)img.src=poster(list[rotation%list.length])
   }
   const active=(rotation+Number(row.dataset.previews))%videos.length
@@ -254,7 +264,7 @@ function refreshTiles(){
 }
 function shelf(list,row){
  const n=list[row===2?7:0],title=shelfTitle(row)
- return B('more'+row,'<span class=copy><span class=name>'+title+'</span><span class=number>'+list.length+L(' стиль',' стилей',' styles')+'</span></span><span class=cover data-previews="0">'+tileMedia(n,row===4)+'</span><span class=arrow>'+icon('right')+'</span>','group glass'+(row>=2?' premium':''),title)
+ return B('more'+row,'<span class=copy><span class=name>'+title+'</span><span class=number>'+list.length+L(' стиль',' стилей',' styles')+'</span></span><span class=cover data-previews="0">'+tileMedia(n,row===4||row===0)+'</span><span class=arrow>'+icon('right')+'</span>','group glass'+(row>=2?' premium':''),title)
 }
 function gallery(row){
  const list=shelves[row]
@@ -267,8 +277,8 @@ function gallery(row){
   return html
  }
  return waves(1)+'<div class=top>'+B('back',icon('left')+L('Артқа','Назад','Back'),'glass return')+'<div class=flex>'+libraryTools()+'</div></div><div class="collection" data-library="'+row+'"><h1 class="head sub">'+shelfTitle(row)+'</h1>'+
- block(list.slice(0,3),L('Алдымен көріңіз','Посмотрите сначала','Start here'),0)+
- block(list.slice(3),L('Қалған стильдер','Другие стили','More styles'),1)+'</div>'
+ (row===0?block(list.slice(10),L('Жаңа стильдер','Новые стили','New styles'),0)+block(list.slice(0,10),L('Бастапқы топтама','Первая коллекция','First collection'),4):block(list.slice(0,3),L('Алдымен көріңіз','Посмотрите сначала','Start here'),0)+
+ block(list.slice(3),L('Қалған стильдер','Другие стили','More styles'),1))+'</div>'
 }
 
 function blogNav(toggle){
@@ -298,13 +308,13 @@ function home(){
  const tools=libraryTools()
  const rows=topics().slice(0,4).map((x,n)=>!groups[n].length?'':B('topic'+n,'<span class="icon black">'+icon(['person','idea','duo','mic'][n])+'</span><span><strong>'+x+'</strong><small>'+subtitle()[n]+'</small></span>'+icon('right'),'option glass')).join('')
  const account=B('profile',icon('person')+' '+profile()+' · '+D.balance,'black')
- const admin=D.admin?'<div class=admin>'+B('admin',L('Әкімші','Админ-панель','Admin'),'text')+B('studio',L('Құралдар','Инструменты','Tools'),'text')+'</div>':''
+ const admin=D.admin?'<div class=admin>'+B('admin',L('Әкімші панелі','Админ-панель','Admin panel'),'text')+B('studio',L('Құралдар','Инструменты','Tools'),'text')+'</div>':''
  const quickStart=!shared&&groups[4].length&&!styles.slice(commonCount).some(v=>v&&!v.previewOnly)
   ?gold('all',L('Монтажға дайын стильдер','Стили для монтажа','Ready to edit')+' · '+groups[4].length):''
  const tabs='<div class="glass switch collectionTabs">'+B('blog',L('Блог стильдері','Для блога','Blog styles'),shared?'':'selected')+B('shared',sharedLabel(),shared?'selected':'')+'</div>'
  const library='<div class=library><h1 class=head>'+L('Блог стилін таңдаңыз','Выберите стиль блога','Choose a blog style')+'</h1><div class="groups v3">'+shelves.map(shelf).join('')+'</div></div>'
  const common='<div class=pad><div class=intro><h1>'+L('Не түсіргіңіз келеді?','Что хотите снять?','What will you film?')+'</h1></div>'+rows+all()+'</div>'
- return waves(1)+'<div class=top>'+brand+'<div class=flex>'+tools+'</div></div>'+tabs+(shared?common:library)+'<div class=bottom>'+admin+account+quickStart+'</div>'
+ return waves(1)+'<div class=top>'+brand+'<div class=flex>'+tools+'</div></div>'+admin+tabs+(shared?common:library)+'<div class=bottom>'+account+quickStart+'</div>'
 }
 function carousel(){
  const list=groups[topic],pos=list.indexOf(i),len=list.length

@@ -13,7 +13,7 @@ body:not(.studioOpen) #app #empty{visibility:visible}
 #launch:after{content:"";height:2px;margin-top:10px;background:linear-gradient(90deg,transparent,#f5d297,transparent)}
 </style>
 <script>
-const goldSource=location.pathname.replace(/\/$/,"")==="/app"?"/app/gold.js?v=10":"gold.js?v=10";
+const goldSource=location.pathname.replace(/\/$/,"")==="/app"?"/app/gold.js?v=11":"gold.js?v=11";
 const goldPreload=document.createElement("link");
 goldPreload.rel="preload";goldPreload.as="script";goldPreload.href=goldSource;
 document.head.append(goldPreload);
@@ -1091,7 +1091,7 @@ $("send").onclick = async () => {
 
 let GUIDEJS = null;
 function loadGuide() {
-  return GUIDEJS || (GUIDEJS = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "guide.js?v=7" : "/app/guide.js?v=7";
+  return GUIDEJS || (GUIDEJS = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "guide.js?v=8" : "/app/guide.js?v=8";
     sc.onload = ok; sc.onerror = () => { GUIDEJS = null; no(); }; document.body.append(sc); }));
 }
 // ---------- the client's own photos/logo + a short note (Nov 12); Duel needs all its videos
@@ -1361,25 +1361,48 @@ function openAll() {
 function userRows(list) {
   if (!list.length) return `<div class="none">${esc(T.ad_empty)}</div>`;
   return list.map(u => `<div class="urow" data-uid="${u.id}"><div class="a" style="background:${HUES[u.id % HUES.length]}">${esc((u.name || "?").charAt(0).toUpperCase())}</div>`
-    + `<div class="n"><b>${esc(u.name)}</b><span>${u.total > 1 ? esc(u.tariff) : u.id}</span></div>`
+    + `<div class="n"><b>${esc(u.name)}</b><span>${esc(u.tariff || String(u.id))}</span></div>`
     + `<div class="c">${u.total > 1 ? `${u.left}/${u.total}` : u.left}<small>${esc(T.ad_left)}</small></div></div>`).join("");
 }
+const adL = (kk,ru,en) => ({kk,ru,en})[D.goldLang || D.lang] || kk;
+function drawOverview() {
+  const wrap = $("adOverview");
+  if (!wrap) return;
+  const r = ADM;
+  const tile = (label,value) => `<div class="glass"><strong>${value ?? 0}</strong>${label}</div>`;
+  $("adCounts").innerHTML =
+    tile(adL("Барлық тіркелгендер","Всего регистраций","Total sign-ups"),r.signed) +
+    tile(adL("Қолжетімді оқырман ›","Доступны ›","Reachable ›"),r.registered) +
+    tile(adL("Бүгін қосылды","Новые за сегодня","Joined today"),"+"+(r.joined ?? r.today ?? 0)) +
+    tile(adL("Ботты бұғаттады","Заблокировали бота","Blocked the bot"),r.botBlocked) +
+    tile(adL("Әкімші бұғаттады","Заблокированы админом","Blocked by admin"),r.adminBlocked) +
+    tile(adL("Тариф алғандар","Покупатели","Buyers"),r.buyers);
+  const clients = $("adCounts").children[1];
+  clients.id = "adAllBtn";
+  clients.classList.add("tap");
+  clients.onclick = () => { haptic(); openAll(); };
+  const history = r.purchases || [];
+  $("adHistoryTitle").textContent = adL("Тариф сатып алу тарихы","История покупок","Purchase history")+" · "+history.length;
+  const q = $("adQuery").value.toLowerCase().trim().replace(/^@/,"");
+  $("adPurchases").innerHTML = history.filter(u=>[u.name,u.id,u.username,u.tariff].join(" ").toLowerCase().includes(q))
+    .map(u=>`<div class="urow" data-uid="${Number(u.id)}"><div class="n"><b>${esc(u.name)} ${u.username ? "@"+esc(u.username) : ""}</b><span>${esc(u.tariff)} · ${esc(u.date)}</span></div><strong>${Number(u.amount).toLocaleString("ru-RU")} ₸</strong></div>`).join("") ||
+    `<div class="none">${adL("Төлем табылмады","Платежей не найдено","No payments found")}</div>`;
+}
 function drawAdminLists() {
+  drawOverview();
   const q = ($("adFind") ? $("adFind").value : "").trim().toLowerCase();
   const keep = u => !q || String(u.id).includes(q) || (u.name || "").toLowerCase().includes(q);
   $("adTrial").innerHTML = userRows(ADM.trial.filter(keep)); $("adPaid").innerHTML = userRows(ADM.paid.filter(keep));
   $("pgAdmin").querySelectorAll("[data-uid]").forEach(x => x.onclick = () => { haptic(); openProfile(Number(x.dataset.uid)); });
 }
-// Nov 24 (owner): the real clients only (who blocked the bot drops out, who comes back is counted again), live
-function goneLine(r) { return r.gone ? `${r.signed} − ${r.gone} ${esc(T.ad_gone)} = ${r.registered}` : ""; }
 async function refreshAdmin() {
   const page = $("pgAdmin");
-  if (document.hidden || !page || !page.classList.contains("show") || !$("adN")) return;
+  if (document.hidden || !page || !page.classList.contains("show") || !$("adCounts")) return;
   const r = await api("/api/admin", {token: D.token}).catch(() => null);
   if (!r || !r.ok) return;
   ADM = r;
-  $("adN").textContent = r.registered; $("adT").textContent = r.trial.length; $("adP").textContent = r.paid.length;
-  $("adD").textContent = "+" + r.today; $("adGone").textContent = goneLine(r);
+  $("adT").textContent = r.trial.length;
+  $("adP").textContent = r.paid.length;
   drawAdminLists();
   if ($("pgAll").classList.contains("show")) { $("allTitle2").textContent = `${T.ad_all} · ${ADM.all.length}`; drawAll(); }
 }
@@ -1387,16 +1410,24 @@ async function openAdmin() {
   const r = await api("/api/admin", {token: D.token});
   if (!r.ok) return;
   ADM = r;
-  $("adBody").innerHTML = `<div class="stats4"><div class="glass tap" id="adAllBtn"><b id="adN">${r.registered}</b><span>${esc(T.ad_registered)}</span></div>`
-    + `<div class="glass"><b id="adT">${r.trial.length}</b><span>${esc(T.ad_trial)}</span></div><div class="glass g"><b id="adP">${r.paid.length}</b><span>${esc(T.ad_paid)}</span></div>`
-    + `<div class="glass"><b id="adD">+${r.today}</b><span>${esc(T.ad_today)}</span></div></div>`
-    + `<div class="pnSm" id="adGone" style="margin:6px 4px 0;color:var(--muted);font-size:11.5px">${goneLine(r)}</div>`
+  $("adBody").innerHTML = `<section id="adOverview">
+    <style>#adCounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    #adCounts>div{padding:12px;font-size:12px;border-radius:15px}#adCounts strong{display:block;font-size:24px;color:#f1d198}
+    #adOverview summary{padding:15px 4px;font-weight:650;color:#f6d7a1;cursor:pointer}#adPurchases{max-height:290px;overflow:auto}
+    #adPurchases .n{overflow-wrap:anywhere}#adPurchases strong{white-space:nowrap;color:#efd096;font-size:14px}
+    #adOverview .find{margin:0 0 8px}#adOverview{margin-bottom:14px}</style>
+    <div id="adCounts"></div><details open><summary id="adHistoryTitle"></summary>
+    <input class="find glass" id="adQuery" type="search" placeholder="${adL("Аты, ID немесе тариф","Имя, ID или тариф","Name, ID or plan")}">
+    <div id="adPurchases" class="glass"></div></details></section><div class="stats4" style="grid-template-columns:1fr 1fr">
+      <div class="glass"><b id="adT">${r.trial.length}</b><span>${esc(T.ad_trial)}</span></div>
+      <div class="glass g"><b id="adP">${r.paid.length}</b><span>${esc(T.ad_paid)}</span></div>
+    </div>`
     + `<input class="find glass" id="adFind" type="search" placeholder="🔎 ${esc(T.ad_search)}">`
     + `<div class="cols2"><div class="col2 glass"><h5>${esc(T.ad_trial)}<small>${esc(T.ad_trial_sub)}</small></h5><div id="adTrial"></div></div>`
     + `<div class="col2 glass"><h5>${esc(T.ad_paid_sub)}<small>${esc(D.tariffs.filter((x, i) => i > 0).map(x => x.name).join(" · "))}</small></h5><div id="adPaid"></div></div></div>`
-    + `<div class="hint2" style="margin-top:12px">ℹ️ ${T.ad_hint}</div>`;
-  $("adFind").oninput = drawAdminLists;
-  $("adAllBtn").onclick = () => { haptic(); openAll(); };
+    + `<div class="hint2" style="margin-top:12px">ℹ️ ${adL("Осы тізімдерде видеосы қалған клиенттер көрсетіледі. Расталған төлемдер жоғарыдағы тарихта сақталады.","В списках показаны клиенты с остатком видео. Все подтверждённые покупки остаются в истории.","These lists show remaining balances. All confirmed payments stay in history.")}</div>`;
+  $("adFind").oninput = $("adQuery").oninput = drawAdminLists;
+
   drawAdminLists();
   pgOpen("pgAdmin");
   if (!window._adTimer) window._adTimer = setInterval(refreshAdmin, 15000);
