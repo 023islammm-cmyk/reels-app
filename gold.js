@@ -48,20 +48,57 @@ main{padding:20px 0}article{width:min(100%,390px)}.return{padding:11px 16px 11px
 @media(max-height:680px){.playerHead p{display:none}.playerHead{padding-block:3px}.playerFoot{padding-block:5px}}
 .collectionTabs{margin:4px 16px 0;width:auto;flex:none}
 .collectionTabs button{font-size:14px;flex:1;padding:0 2px;height:39px}
-.library{display:flex;flex-direction:column;gap:14px;margin-top:19px}
-.library h1{font-size:27px;letter-spacing:-.9px;margin:0 17px}
-.shelfTitle{padding:0 17px 5px}
-.shelfTitle h2{font-size:19px;font-weight:600;letter-spacing:-.45px}
-.shelfTitle button{min-width:50px;min-height:35px;display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:14px}
-.shelfTitle svg{width:16px}
-.rail{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:2px 16px 7px}
-.tile{position:relative;display:block;overflow:hidden;isolation:isolate;scroll-snap-align:start;border-radius:20px;flex:0 0 35%;aspect-ratio:9/16;background:#19191b;box-shadow:0 3px 6px #0004;text-align:left}
-.tile video{pointer-events:none}.tile img,.tile video{object-fit:cover}.tile strong{background:#08090ba6;border:1px solid #fff2;border-radius:11px;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);text-align:center;padding:5px 2px;overflow-wrap:normal}.tile img,.tile video,.tile:after{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;z-index:-1}
-.tile:after{content:"";border-radius:inherit;background:linear-gradient(transparent 72%,#07070bf5 99%);box-shadow:inset 0 0 0 1px #ffffff35,inset 1px 1px 1px #ffffff49}
-.tile strong{font-weight:600;position:absolute;bottom:6px;left:5px;right:5px;font-size:12px;line-height:1.13;letter-spacing:-.25px;text-shadow:0 1px 4px #0007}
+h1.head{font-size:clamp(22px,6.65cqw,29px);letter-spacing:-.95px;margin:clamp(15px,3dvh,27px) 16px clamp(15px,2.7dvh,25px);text-align:center;text-wrap:balance}
+h1.head.sub{margin:10px 20px 19px}
+.groups{display:grid;padding:0 16px;gap:14px}
+.group{display:block;text-align:left;position:relative;min-width:0;overflow:hidden;border-radius:24px;isolation:isolate}
+.group.premium{background:radial-gradient(ellipse at 85% 115%,#bf8e4854,transparent 68%),linear-gradient(120deg,#483d30,#18171a 58%)}
+.group.premium:after{background:linear-gradient(125deg,#ffe8b6,#a5753988 47%,#ffda8d 90%)}
+.premium .name{color:#ffe1ab}
+.name{font-size:clamp(16px,4.9cqw,21px);font-weight:600;line-height:1.14;letter-spacing:-.44px}
+.number{color:#dfdcdc;display:block;font-size:13px;font-weight:400;margin-top:8px}
+.premium .number{color:var(--gold)}
+.cover{position:relative;display:block;background:#232323;overflow:hidden;isolation:isolate}
+.cover img,.cover video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;display:block;pointer-events:none}
+.cover video{opacity:0;transition:opacity .32s}
+.cover.lit video{opacity:1}
+.cover:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #fff3,inset 0 1px 1px #fff3;pointer-events:none}
+.arrow{display:grid;place-items:center;color:var(--gold);flex:none}
+.arrow svg{width:17px;height:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.v3{grid-template-columns:1fr 1fr;gap:11px}
+.v3 .group{display:flex;align-items:end;height:clamp(185px,33dvh,300px);padding:14px}
+.v3 .cover{position:absolute;inset:0;z-index:-2}
+.v3 .cover:after{background:linear-gradient(transparent 34%,#111114dd 64%,#0b0b0cf7 95%);box-shadow:none}
+.v3 .number{margin-top:5px}
+.v3 .group.premium{grid-column:span 2;height:clamp(150px,26dvh,230px);align-items:center;padding:0 18px;background:linear-gradient(100deg,#413426,#1f1c1b 45%,#211f20)}
+.v3 .premium .copy{width:51%}
+.v3 .premium .name{font-size:clamp(17px,5.5cqw,24px)}
+.v3 .premium .cover{left:43%}
+.v3 .premium .cover:after{background:linear-gradient(90deg,#201c1a 0%,#201c1a7a 20%,transparent 64%),linear-gradient(transparent 70%,#0009)}
+.v3 .premium .cover img,.v3 .premium .cover video{object-position:center 40%}
+.v3 .arrow{position:absolute;right:10px;bottom:10px;background:#1118;backdrop-filter:blur(15px);box-shadow:inset 0 0 0 1px #fff4;width:29px;height:29px;border-radius:50%}
+.v3 .premium .arrow{background:linear-gradient(125deg,#e8b96c,#ffedc4,#dfae5f);color:#17100a}
+.grid{padding:0 13px;row-gap:13px}
+.entry{min-width:0;display:flex;flex-direction:column;align-items:stretch;position:relative}
+.entry .cover{width:100%;aspect-ratio:9/16;border-radius:16px}
+.entry .label{font-size:clamp(11px,3.4cqw,15px);line-height:1.15;letter-spacing:-.18px;margin:6px 0 0;text-wrap:balance}
+.grid3{gap:5px}
+.grid3 .label{border:0;background:linear-gradient(transparent,#080808ed);backdrop-filter:none;left:0;right:0;bottom:0;border-radius:0 0 15px 15px;padding:29px 2px 10px}
+.entry .liked{position:absolute;right:5px;top:5px;display:flex;background:#151519aa;border-radius:50%;padding:5px}
+.entry .liked svg{width:13px;height:13px}
+.showcase{margin:3px 15px 12px;display:flex;align-items:center;justify-content:space-between;font-size:18px;letter-spacing:-.4px}
+.showcase small{font-size:13px;color:var(--gold);font-weight:500}
+.grid+.showcase{margin-top:22px}
+
+.library{margin:0;gap:0}.library h1.head{margin:clamp(15px,3dvh,27px) 16px clamp(15px,2.7dvh,25px)}
+.collection{padding-bottom:25px}.grid+.grid{margin-top:6px}
+.grid3 .label{position:absolute;line-height:1.16;letter-spacing:-.15px;font-size:clamp(11px,3.2cqw,14px);text-shadow:0 1px 3px #0009}
+.cover video{transition:opacity .22s;pointer-events:none}
+@container(max-width:355px){.groups{padding:0 10px}.v3 .group{padding:10px}.grid{padding:0 8px;gap:7px}.top{padding:0 11px}.top .flex{gap:5px}}
 .slideNum{min-width:145px;color:var(--gold);text-align:center;font-size:14px}
-@media(max-width:365px){.collectionTabs button{font-size:13px}.tile strong{font-size:11px;left:3px;right:3px;padding:4px 1px}.library h1{font-size:24px}}
-@media(max-height:740px){.library{gap:7px;margin-top:13px}.library h1{font-size:22px}.tile{flex-basis:35%}.shelfTitle{padding-bottom:1px}.top{height:57px}}
+@media(max-width:365px){.collectionTabs button{font-size:13px}.library h1{font-size:24px}}
+@media(max-height:740px){.library{gap:7px;margin-top:13px}.library h1{font-size:22px}.top{height:57px}}
 </style><main><article class=on><section></section></article></main>`
 const paths={heart:'M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z',up:'M5 15l7-7 7 7',down:'M5 9l7 7 7-7',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',go:'M3 12h18m-7-7 7 7-7 7',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14m0 3h.01',person:'M8 7a4 4 0 108 0a4 4 0 10-8 0M4 21a8 8 0 0116 0',idea:'M9 18c0-4-4-4-4-9a7 7 0 0114 0c0 5-4 5-4 9zM10 21h4',duo:'M2 4h8v16H2zM14 4h8v16h-8z',mic:'M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4',x:'M5 5l14 14M5 19 19 5',expand:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',logo:'M3 19 10 5h4L7 19zM12 19l6-12 4 7-10 5z'}
 const icon=x=>'<svg viewBox="0 0 24 24" fill="'+(x==='logo'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[x]+'"/></svg>',brand='<div class=brand>'+icon('logo')+'Reels</div>',B=(a,x,c='',l='')=>'<button data-a="'+a+'" class="'+c+'" '+(l?'aria-label="'+l+'"':'')+'>'+x+'</button>',circ=(a,x,l,c='')=>B(a,icon(x),'circle glass '+c,l),gold=(a,x)=>B(a,x+icon('go'),'gold'),waves=n=>'<div class=backdrop></div><svg class=waves viewBox="0 0 365 765" preserveAspectRatio="none" fill="none">'+Array.from({length:52},(_,a)=>'<path stroke="'+(a%9===0?'#ffe0a0':'#dadbdf')+'" opacity="'+(.065+.18*Math.pow(Math.cos(a/9),4))+'" stroke-width=".9" d="M-50 '+(510+a*5)+' C130 '+(194+a*9)+' 230 '+(590-a*9)+' 415 '+(n? -80+a*6:200+a*7)+'"/>').join('')+'</svg>'
@@ -87,12 +124,13 @@ const blog=[["M01", "Жылы сөз", "Тёплые слова", "Warm words", 
  ["W07", "Асүй", "Кухня", "Kitchen", "Жалбыз түсті сызық", "Мятное подчёркивание", "Mint underline"],
  ["W08", "Ішкі дауыс", "Внутренний голос", "Inner voice", "Жұмсақ көлбеу әріп", "Мягкий курсив", "Gentle italics"],
  ["W09", "Үш әңгіме", "Три истории", "Three stories", "Жасыл фонда ірі әріптер", "Прописные на зелёном", "Caps on deep green"],
- ["W10", "Баспа", "Печать", "Print", "Сол жақтағы кітап мәтіні", "Книжная строка слева", "Left-aligned book type"]]
+ ["W10", "Баспа", "Печать", "Print", "Сол жақтағы кітап мәтіні", "Книжная строка слева", "Left-aligned book type"],
+ ["A11", "Інжу", "Жемчуг", "Pearl", "Інжу мен нәзік алтын жазу", "Жемчуг и золотые акценты", "Pearls and golden accents"], ["A12", "Ай сәулесі", "Лунный свет", "Moonlight", "Ай сәулесі мен жұмсақ көлбеу әріп", "Лунный свет и мягкий курсив", "Moonlight and soft italics"], ["A13", "Күнделік", "Дневник", "Diary", "Қағаз беті мен маржан түсті екпін", "Бумага и коралловые акценты", "Paper and coral accents"], ["A14", "Зәйтүн", "Олива", "Olive", "Зәйтүн жапырағы мен дөңгелек әріп", "Листья оливы и округлый шрифт", "Olive leaves and rounded type"], ["A15", "Көкжиек", "Горизонт", "Horizon", "Көгілдір сызықтар мен кеңістік", "Голубые линии и перспектива", "Blue lines and perspective"], ["A16", "Жібек", "Шёлк", "Silk", "Жібек иірімі мен жылы реңк", "Шёлковые линии и тёплый тон", "Silk ribbons and warm tones"], ["A17", "Жаңғырық", "Эхо", "Echo", "Күлгін толқындар мен анық жазу", "Сиреневые волны и чёткий текст", "Lilac ripples and crisp type"], ["A18", "Қанат", "Крылья", "Wings", "Қолтаңба мен көбелек қанаты", "Рукопись и крылья бабочки", "Handwriting and butterfly wings"], ["A19", "Сахна", "Сцена", "Stage", "Сахна жарығы мен биік әріп", "Свет сцены и высокий шрифт", "Spotlight and tall type"], ["A20", "Алтын жіп", "Золотая нить", "Gold thread", "Алтын жіп пен кітап қарпі", "Золотая нить и книжный шрифт", "Golden thread and book type"]]
 const commonCount=ids.length
 ids.push(...blog.map(([code])=>'blog2_'+code.toLowerCase()))
 // Demo media are independently available from the list of orderable styles.
 const blogSources={"M01": 1, "M02": 2, "M03": 3, "M04": 1, "M05": 1, "M06": 3, "M07": 2, "M08": 3, "M09": 2, "M10": 3, "W01": 5, "W02": 9, "W03": 4, "W04": 6, "W05": 8, "W06": 4, "W07": 7, "W08": 9, "W09": 5, "W10": 8}
-const blogClips=new Set(Object.keys(blogSources).map(code=>'blog2_'+code.toLowerCase()))
+const blogClips=new Set(blog.map(([code])=>'blog2_'+code.toLowerCase()))
 function previewURL(n,kind,ext){
  const source=blogSources[entry(n)?.[0]]
  return demoUrl(source&&kind==='before'?'blog_source'+source:ids[n],kind+'.'+ext)
@@ -102,48 +140,79 @@ const styles=ids.map(id=>{
  return blogClips.has(id)?{...(live||{id,previewOnly:true}),before:true,after:true}:live
 })
 const groups=[[2,0,6],[1,5,0],[4,1],[3],Array.from({length:commonCount},(_,n)=>n)].map(group=>group.filter(n=>styles[n]))
-const shelves=['M','W'].map(letter=>blog.flatMap(([code],n)=>code[0]===letter?[commonCount+n]:[]))
+const shelves=['M','W','A'].map(letter=>blog.flatMap(([code],n)=>code[0]===letter?[commonCount+n]:[]))
 const entry=n=>blog[n-commonCount]
 function poster(n){
  const code=entry(n)?.[0],base=HOSTED?'guide/':'/app/guide/'
- return code?base+'blog2_'+code[0].toLowerCase()+'/r_'+(Number(code.slice(1))-1)+'.jpg'
+ return code?base+'blog2_'+code[0].toLowerCase()+'/r_'+(Number(code.slice(1))-(code[0]==='A'?11:1))+'.jpg'
             :base+ids[n]+'/r_'+[3,3,2,1,3,0,4][n]+'.jpg'
 }
 let shared=false
 const offsets={}
-const shelfTitle=row=>row?L('Қыздарға арналған','Для девушек','For women'):L('Ерлерге арналған','Для мужчин','For men')
+const shelfTitle=row=>row===2?L('Қыздарға арналған премиум дизайн','Премиум-дизайн для девушек','Premium design for women'):row?L('Қыздарға арналған','Для девушек','For women'):L('Ерлерге арналған','Для мужчин','For men')
 const sharedLabel=()=>L('Ортақ стильдер','Общие стили','Shared styles')
 function tileMedia(n){
  const cover='<img alt="" src="'+poster(n)+'">'
  if(!blogClips.has(ids[n]))return cover
  return cover+'<video muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture data-loop="'+demoUrl(ids[n]+'_loop','after.mp4')+'"></video>'
 }
-function animateTile(v,shown){
- if(!v.isConnected||!shown||document.hidden||host.hidden){v.pause();return}
- if(!v.hasAttribute('src')){
-  v.style.opacity='0'
-  v.onplaying=()=>{v.style.opacity='1'}
-  v.muted=true
-  v.onerror=()=>{v.hidden=true}
-  v.src=v.dataset.loop
- }
- v.play().catch(()=>{})
-}
-const tileObserver=window.IntersectionObserver?new IntersectionObserver(entries=>{
- for(const e of entries)animateTile(e.target,e.isIntersecting&&e.intersectionRatio>.08)
-},{threshold:[0,.08,.5]}):null
+// Only the visible row's current preview is active. Keep the poster if autoplay is unavailable.
+let rotation=0, timer=0, observer
 function refreshTiles(){
- tileObserver?.disconnect()
- for(const v of s.querySelectorAll('video[data-loop]')){
-  if(tileObserver)tileObserver.observe(v)
-  else animateTile(v,true)
+ clearInterval(timer)
+ observer?.disconnect()
+ const rows=[...s.querySelectorAll('[data-previews]')]
+ if(!rows.length)return
+ rotation=0
+ const visible=new Set()
+ function playRow(row){
+  const videos=[...row.querySelectorAll('video[data-loop]')]
+  const active=(rotation+Number(row.dataset.previews))%videos.length
+  videos.forEach((v,k)=>{
+   const show=visible.has(row)&&k===active&&!document.hidden&&!host.hidden
+   if(!show){v.pause();v.style.opacity='0';return}
+   if(!v.paused)return
+   if(!v.hasAttribute('src')){
+    v.muted=true
+    v.onplaying=()=>{if(!v.paused)v.style.opacity='1'}
+    v.onerror=()=>{v.hidden=true}
+    v.src=v.dataset.loop
+   }
+   if(v.readyState>=1)v.currentTime=0
+   v.play().catch(()=>{})
+  })
  }
+ if(window.IntersectionObserver){
+  observer=new IntersectionObserver(entries=>{
+   for(const e of entries){
+    if(!e.target.isConnected)continue
+    if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target)
+    playRow(e.target)
+   }
+  },{root:host})
+  rows.forEach(row=>observer.observe(row))
+ }else requestAnimationFrame(()=>rows.forEach(row=>{visible.add(row);playRow(row)}))
+ timer=setInterval(()=>{if(!document.hidden&&!host.hidden){rotation++;visible.forEach(playRow)}},3000)
 }
 function shelf(list,row){
- const title=shelfTitle(row)
- const cards=list.map(n=>B('pick'+n,tileMedia(n)+'<strong>'+name(n)+'</strong>','tile',entry(n)[0]+' · '+name(n))).join('')
- return '<div class=shelf><div class="between shelfTitle"><h2>'+title+'</h2>'+B('more'+row,list.length+' '+icon('right'),'text',L('Бәрін көру','Показать все','See all')+' · '+title)+'</div><div class=rail data-rail="'+row+'">'+cards+'</div></div>'
+ const n=list[row===2?7:0],title=shelfTitle(row)
+ return B('more'+row,'<span class=copy><span class=name>'+title+'</span><span class=number>'+list.length+L(' стиль',' стилей',' styles')+'</span></span><span class=cover data-previews="0">'+tileMedia(n)+'</span><span class=arrow>'+icon('right')+'</span>','group glass'+(row===2?' premium':''),title)
 }
+function gallery(row){
+ const list=shelves[row]
+ function block(subset,title,start){
+  let html='<h2 class=showcase>'+title+'<small>'+String(subset.length).padStart(2,'0')+'</small></h2>'
+  for(let j=0;j<subset.length;j+=3){
+   html+='<div class="grid grid3" data-previews="'+(start+j/3)+'">'+subset.slice(j,j+3).map(n=>
+    B('pick'+n,'<span class=cover>'+tileMedia(n)+'</span><span class=label>'+name(n)+'</span>'+(fav.has(n)?'<span class=liked>'+icon('heart')+'</span>':''),'entry',name(n))).join('')+'</div>'
+  }
+  return html
+ }
+ return waves(1)+'<div class=top>'+B('back',icon('left')+L('Артқа','Назад','Back'),'glass return')+'<div class=flex>'+libraryTools()+'</div></div><div class="collection" data-library="'+row+'"><h1 class="head sub">'+shelfTitle(row)+'</h1>'+
+ block(list.slice(0,3),L('Алдымен көріңіз','Посмотрите сначала','Start here'),0)+
+ block(list.slice(3),L('Қалған стильдер','Другие стили','More styles'),1)+'</div>'
+}
+
 function blogNav(toggle){
  return circ('earlier','left',L('Алдыңғы','Назад','Previous'))+(toggle||'<div class=slideNum>'+entry(i)[0]+' · '+L('Жақында','Скоро','Coming soon')+'</div>')+circ('later','right',L('Келесі','Далее','Next'))
 }
@@ -165,8 +234,10 @@ const profile=()=>L('Профиль','Профиль','Profile')
 const all=()=>groups[4].length?gold('all',sharedLabel()+' · '+groups[4].length):''
 const fail=()=>L('Қайта көріңіз','Попробуйте ещё раз','Please try again')
 const styleRow=n=>B('pick'+n,'<img alt="" src="'+poster(n)+'"><span><strong>'+name(n)+'</strong><small>'+desc(n)+'</small></span>'+icon('right'),'option glass')
+function libraryTools(){return language()+circ('saved','heart',L('Таңдаулы','Избранное','Favorites'))+circ('help','help',L('Көмек','Помощь','Help'))
+}
 function home(){
- const tools=language()+circ('saved','heart',L('Таңдаулы','Избранное','Favorites'))+circ('help','help',L('Көмек','Помощь','Help'))
+ const tools=libraryTools()
  const rows=topics().slice(0,4).map((x,n)=>!groups[n].length?'':B('topic'+n,'<span class="icon black">'+icon(['person','idea','duo','mic'][n])+'</span><span><strong>'+x+'</strong><small>'+subtitle()[n]+'</small></span>'+icon('right'),'option glass')).join('')
  const show=D.balance<=0||D.goldPaid||D.admin||me?.madeTotal>=2
  const account=show?B('profile',icon('person')+' '+profile()+' · '+D.balance,'black'):'<div class=fine>'+L('Қалған видео','Доступно видео','Videos left')+' · '+D.balance+'</div>'
@@ -174,7 +245,7 @@ function home(){
  const quickStart=!shared&&groups[4].length&&!styles.slice(commonCount).some(v=>v&&!v.previewOnly)
   ?gold('all',L('Монтажға дайын стильдер','Стили для монтажа','Ready to edit')+' · '+groups[4].length):''
  const tabs='<div class="glass switch collectionTabs">'+B('blog',L('Блог стильдері','Для блога','Blog styles'),shared?'':'selected')+B('shared',sharedLabel(),shared?'selected':'')+'</div>'
- const library='<div class=library><h1>'+L('Блог стилін таңдаңыз','Выберите стиль блога','Choose a blog style')+'</h1>'+shelves.map(shelf).join('')+'</div>'
+ const library='<div class=library><h1 class=head>'+L('Блог стилін таңдаңыз','Выберите стиль блога','Choose a blog style')+'</h1><div class="groups v3">'+shelves.map(shelf).join('')+'</div></div>'
  const common='<div class=pad><div class=intro><h1>'+L('Не түсіргіңіз келеді?','Что хотите снять?','What will you film?')+'</h1></div>'+rows+all()+'</div>'
  return waves(1)+'<div class=top>'+brand+'<div class=flex>'+tools+'</div></div>'+tabs+(shared?common:library)+'<div class=bottom>'+admin+account+quickStart+'</div>'
 }
@@ -192,10 +263,7 @@ function screen(){
  if(view==='carousel')return carousel()
  let x=''
  if(view==='languages')x='<h1>'+L('Тіл','Язык','Language')+'</h1>'+['kk','ru','en'].map((id,n)=>B('lang'+id,['Қазақша','Русский','English'][n]+(lang===id?' ✓':''),'option glass langlist')).join('')
- if(view==='more0'||view==='more1'){
-  const row=Number(view.slice(-1))
-  x='<h1>'+shelfTitle(row)+'</h1>'+shelves[row].map(styleRow).join('')
- }
+ if(/^more[012]$/.test(view))return gallery(Number(view.slice(-1)))
  if(view==='saved')x='<h1>'+L('Таңдаулы','Избранное','Favorites')+'</h1>'+([...fav].map(styleRow).join('')||'<p>'+L('Стильді сақтау үшін жүрекшені басыңыз.','Нажмите на сердце, чтобы сохранить стиль.','Tap the heart to save a style.')+'</p>'+all())
  if(view==='tip')x='<h1>'+topics()[topic]+'</h1><div class="quote glass"><div class=eyebrow>'+L('Осылай бастаңыз','Начните так','Try this opening')+'</div><br>'+tips()+'</div>'+gold('back',L('Стильдерге өту','К стилям','Back to styles'))
  if(view==='help')x='<h1>'+L('Қалай бастаймын?','Как начать?','How to start')+'</h1><p>'+L('Блог үлгісін ашып, «Бұрын» және «Кейін» арқылы салыстырыңыз.','Откройте пример и сравните «До» и «После».','Open a blog preview to compare Before and After.')+'</p><p>'+L('Стильді таңдаған соң файлды жүктеңіз. Дайын видео Telegram-ға келеді.','Выберите стиль и загрузите файл. Готовое видео придёт в Telegram.','Choose a style and upload your file. Your edit will arrive in Telegram.')+'</p>'+all()
@@ -219,18 +287,20 @@ function screen(){
  return waves(1)+'<div class=overlay><div class=between>'+back()+brand+(view==='detail'?favorite():view==='languages'?'<span></span>':language())+'</div>'+x+'</div>'
 }
 function draw(resume){
- tileObserver?.disconnect()
+ observer?.disconnect()
  for(const v of s.querySelectorAll('video'))v.pause()
  if(s.querySelector('.collectionTabs'))offsets[s.querySelector('.selected').dataset.a]=host.scrollTop
- for(const rail of s.querySelectorAll('.rail'))offsets[rail.dataset.rail]=rail.scrollLeft
+ const previous=s.querySelector('[data-library]')
+ if(previous)offsets['more'+previous.dataset.library]=host.scrollTop
  host.classList.toggle('preview',view==='detail')
  s.innerHTML=screen()+(error?'<div class="previewError">'+esc(error)+'</div>':'')
  host.scrollTop=view==='home'?(offsets[shared?'shared':'blog']||0):0
- for(const rail of s.querySelectorAll('.rail'))rail.scrollLeft=offsets[rail.dataset.rail]||0
+ if(view.startsWith('more'))host.scrollTop=offsets[view]||0
  refreshTiles()
  // Sample only a tiny copy for the margins. The original video remains uncropped.
  const video=s.querySelector('.cinema video')
  if(video){
+  if(!resume&&entry(i))video.play().catch(()=>{})
   if(resume){
    video.currentTime=resume.time
    if(resume.playing)video.play().catch(()=>{})

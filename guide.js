@@ -18,6 +18,16 @@
   const talk = (extra = [], title = OWN) => ({t: title, chips: [TALL, LIM, VOICE, ANY, ...extra], no: [NOPHOTO, NOMUTE], lim: "max", f: "s1"});
 
   window.GUIDES = {
+    blog2_a11: {steps: [talk()], result: {"kk": "Інжу мен нәзік алтын жазу. Графика сөзіңізге сай қосылады.", "ru": "Жемчуг и золотые акценты. Графика подбирается по речи.", "en": "Pearls and golden accents. Graphics follow your words."}},
+    blog2_a12: {steps: [talk()], result: {"kk": "Ай сәулесі мен жұмсақ көлбеу әріп. Графика сөзіңізге сай қосылады.", "ru": "Лунный свет и мягкий курсив. Графика подбирается по речи.", "en": "Moonlight and soft italics. Graphics follow your words."}},
+    blog2_a13: {steps: [talk()], result: {"kk": "Қағаз беті мен маржан түсті екпін. Графика сөзіңізге сай қосылады.", "ru": "Бумага и коралловые акценты. Графика подбирается по речи.", "en": "Paper and coral accents. Graphics follow your words."}},
+    blog2_a14: {steps: [talk()], result: {"kk": "Зәйтүн жапырағы мен дөңгелек әріп. Графика сөзіңізге сай қосылады.", "ru": "Листья оливы и округлый шрифт. Графика подбирается по речи.", "en": "Olive leaves and rounded type. Graphics follow your words."}},
+    blog2_a15: {steps: [talk()], result: {"kk": "Көгілдір сызықтар мен кеңістік. Графика сөзіңізге сай қосылады.", "ru": "Голубые линии и перспектива. Графика подбирается по речи.", "en": "Blue lines and perspective. Graphics follow your words."}},
+    blog2_a16: {steps: [talk()], result: {"kk": "Жібек иірімі мен жылы реңк. Графика сөзіңізге сай қосылады.", "ru": "Шёлковые линии и тёплый тон. Графика подбирается по речи.", "en": "Silk ribbons and warm tones. Graphics follow your words."}},
+    blog2_a17: {steps: [talk()], result: {"kk": "Күлгін толқындар мен анық жазу. Графика сөзіңізге сай қосылады.", "ru": "Сиреневые волны и чёткий текст. Графика подбирается по речи.", "en": "Lilac ripples and crisp type. Graphics follow your words."}},
+    blog2_a18: {steps: [talk()], result: {"kk": "Қолтаңба мен көбелек қанаты. Графика сөзіңізге сай қосылады.", "ru": "Рукопись и крылья бабочки. Графика подбирается по речи.", "en": "Handwriting and butterfly wings. Graphics follow your words."}},
+    blog2_a19: {steps: [talk()], result: {"kk": "Сахна жарығы мен биік әріп. Графика сөзіңізге сай қосылады.", "ru": "Свет сцены и высокий шрифт. Графика подбирается по речи.", "en": "Spotlight and tall type. Graphics follow your words."}},
+    blog2_a20: {steps: [talk()], result: {"kk": "Алтын жіп пен кітап қарпі. Графика сөзіңізге сай қосылады.", "ru": "Золотая нить и книжный шрифт. Графика подбирается по речи.", "en": "Golden thread and book type. Graphics follow your words."}},
     blog2_m01: {steps: [talk()], result: {kk: "Қою әріп, алтын екпін. Түс видеоңызға сай түзетіледі.", ru: "Крупный шрифт и золото. Цвет подстраивается под видео.", en: "Bold gold accents. Color adjusts to your video."}},
     blog2_m02: {steps: [talk()], result: {kk: "Жасыл маркер сөзбен ілеседі. Түс видеоңызға сай түзетіледі.", ru: "Лаймовый маркер по словам. Цвет подстраивается под видео.", en: "Lime word tracking. Color adjusts to your video."}},
     blog2_m03: {steps: [talk()], result: {kk: "Ақшыл қағаз, қызыл жиек. Түс видеоңызға сай түзетіледі.", ru: "Бумага с красным краем. Цвет подстраивается под видео.", en: "Paper and red trim. Color adjusts to your video."}},
