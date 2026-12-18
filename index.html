@@ -1091,7 +1091,7 @@ $("send").onclick = async () => {
 
 let GUIDEJS = null;
 function loadGuide() {
-  return GUIDEJS || (GUIDEJS = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "guide.js?v=5" : "/app/guide.js?v=5";
+  return GUIDEJS || (GUIDEJS = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "guide.js?v=6" : "/app/guide.js?v=6";
     sc.onload = ok; sc.onerror = () => { GUIDEJS = null; no(); }; document.body.append(sc); }));
 }
 // ---------- the client's own photos/logo + a short note (Nov 12); Duel needs all its videos
@@ -1191,7 +1191,7 @@ $("file").onchange = async () => {
   }
   const maxSec = style.max || 0;
   const len = await duration(files[0]);
-  if (maxSec && len && len > maxSec + 1) { report("too_long", fmt(len));
+  if (maxSec && len && len > maxSec + (style.id.startsWith("blog2_") ? 0 : 1)) { report("too_long", fmt(len));
     return showError(T.app_too_long, T.app_too_long_text.replace("%LEN%", fmt(len)).replace("%MAX%", fmt(maxSec))); }
   if (files.some(f => f.size > D.maxBytes)) { report("too_big", Math.round(files[0].size / 1048576) + " MB");
     return showError(T.app_failed, T.app_too_big); }

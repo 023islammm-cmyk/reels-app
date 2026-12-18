@@ -15,6 +15,17 @@
   const NOPHOTO = {kk: "🚫 Фото емес", ru: "🚫 Не фото", en: "🚫 No photos"};
   const NOMUTE = {kk: "🔇 Дауыссыз емес", ru: "🔇 Не без звука", en: "🔇 Sound required"};
   const OWN = {kk: "Өзіңіз сөйлеген видео", ru: "Видео, где вы говорите", en: "Video of you speaking"};
+  const blogUpload = () => style.id.startsWith("blog2_");
+  const film = {
+    kk: ["Видеоңызды қалай түсіресіз?", "Телефонды көз деңгейіне қойып, 1–1,5 м шегініңіз. Кеудеңізге дейін көрініп, басыңыздың үстінде аздап орын қалсын.", "Жарық алдыңыздан түссін. Тыныш жерде музыкасыз, анық сөйлеңіз.", "Ұзақ үзілістерді қысқартып, түсті түзетеміз. Сөзіңізге сай субтитр қосамыз."],
+    ru: ["Как снять видео?", "Поставьте телефон на уровне глаз в 1–1,5 м от себя. Снимайте по грудь, оставьте немного места над головой.", "Свет спереди. Говорите чётко, в тишине, без музыки.", "Сократим длинные паузы, скорректируем цвет и добавим субтитры в такт речи."],
+    en: ["How to film", "Set your phone at eye level, about 1–1.5 m away. Frame yourself from the chest up with a little space above your head.", "Face the light. Speak clearly in a quiet place without music.", "We’ll shorten long pauses, adjust the color and sync captions to your speech."]
+  };
+  const filming = () => film[app().lang] || film.kk;
+  function tips() {
+    const [title, frame, sound] = filming();
+    return `<div class="gfilm"><div class="gttl">${title}</div><p>${frame}</p><p>${sound}</p></div>`;
+  }
   const talk = (extra = [], title = OWN) => ({t: title, chips: [TALL, LIM, VOICE, ANY, ...extra], no: [NOPHOTO, NOMUTE], lim: "max", f: "s1"});
 
   window.GUIDES = {
@@ -103,6 +114,23 @@
 #pgGuide{position:absolute;inset:0;z-index:33;display:none;flex-direction:column;background:radial-gradient(120% 60% at 50% 0%,#3a2b10 0%,#0b0b0d 55%) #0b0b0d;
   padding:calc(var(--top, 0px) + 12px) 14px calc(var(--bottom, 0px) + 14px);color:#f3f3f6}
 #pgGuide.show{display:flex}
+#pgGuide.blogGuide .grows{overflow:auto;overscroll-behavior:contain}
+#pgGuide.blogGuide .grow{flex:1 0 202px}
+#pgGuide.blogGuide .grow.res{flex:1 0 175px}
+#pgGuide.blogGuide .gside{overflow:visible;justify-content:center;gap:9px}
+#pgGuide.blogGuide .gres{font-size:12px;line-height:1.38;opacity:.94}
+#pgGuide.blogGuide .gchip{font-size:11.5px}
+#pgGuide.blogGuide .gchips{overflow:visible}
+#pgGuide.blogGuide .gup{min-height:42px}
+#pgGuide.blogGuide .gfilm{flex:none;padding:12px 14px;border-radius:16px;background:#ffffff0c;border:1px solid #ffdfa32b;font-size:13px;line-height:1.4}
+#pgGuide.blogGuide .gfilm .gttl{color:#ffe1a5;font-size:14px}
+#pgGuide.blogGuide .gfilm p{margin:6px 0 0;color:#f3f1ec}
+#pgGuide.blogGuide .gtime{color:#ffe1a5;font-weight:700;opacity:1;font-size:12px}
+@media(max-width:360px){
+ #pgGuide.blogGuide .grow.res{flex-basis:211px}
+ #pgGuide.blogGuide .grow:has(.greel img[src*="blog2_"]) .greel{width:min(32cqw,56.25cqh)}
+}
+
 #pgGuide .gtop{display:flex;align-items:center;gap:10px;flex:none;margin-bottom:10px}
 #pgGuide .gtop .gx{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);cursor:pointer;flex:none}
 #pgGuide .gtop b{font-size:15px;font-weight:800;display:block}
@@ -153,6 +181,7 @@
   const w = () => W[app().lang] || W.kk;
   const base = () => ((typeof HOSTED !== "undefined" && HOSTED) ? "guide/" : "/app/guide/");
   function seconds(s) {   // 150 -> «2,5 минутқа» / «2,5 минут»
+    if (s === 150) return L({kk:"2 мин 30 с", ru:"2 мин 30 с", en:"2 min 30 sec"});
     if (app().lang === "en") return s + " s";
     if (s >= 60 && s % 30 === 0) { const m = String(s / 60).replace(".", ","); return ru() ? `${m} мин` : `${m} минутқа`; }
     return ru() ? `${s} секунд` : `${s} секундқа`;
@@ -176,10 +205,12 @@
   window.openGuide = function () {
     ensure();
     const g = GUIDES[style.id]; picked = g.steps.map(() => []);
+    const blog = blogUpload();
+    document.getElementById("pgGuide").classList.toggle("blogGuide", blog);
     const n = g.steps.length, compact = n >= 3 ? " compact" : "";
     const rows = g.steps.map((s, i) => {
       const lim = seconds(limitOf(s));
-      const chips = (s.chips || []).map(c => chip(c)).join("") + (s.no || []).map(c => chip(c, true)).join("");
+      const chips = blog ? [TALL, VOICE, "1080 × 1920"].map(c => chip(c)).join("") : (s.chips || []).map(c => chip(c)).join("") + (s.no || []).map(c => chip(c, true)).join("");
       const label = s.multi ? w().upMany.replace("{n}", s.multi[0] + "–" + s.multi[1]) : w().up;
       return `<div class="grow${compact}">${reel(style.id, s.f, w().ex)}<div class="gside">
         <div class="gttl"><span class="gnum">${i + 1}</span>${L(s.t)}</div>
@@ -190,10 +221,10 @@
     const count = g.steps.reduce((a, s) => a + (s.multi ? s.multi[0] : 1), 0);
     document.getElementById("pgGuide").innerHTML = `
       <div class="gtop"><span class="gx" id="gclose">‹</span><div><b>${(typeof icon === "function" ? icon(style) + " " : "") + (window.goldName?.(style.id) || label(style))}</b>
-        <small>${count}${g.steps.some(s => s.multi) ? "+" : ""} ${w().need}</small></div></div>
-      <div class="grows">${rows}
+        <small class="${blog ? "gtime" : ""}">${count}${g.steps.some(s => s.multi) ? "+" : ""} ${w().need}${blog ? " · " + L({kk:"Ең көбі",ru:"До",en:"Up to"}) + " " + seconds(limitOf(g.steps[0])) : ""}</small></div></div>
+      <div class="grows">${blog ? tips() : ""}${rows}
         <div class="grow res${compact}">${reel(style.id, "r", w().made)}<div class="gside" style="justify-content:center;gap:8px">
-          <div class="gttl"><span class="gnum">✨</span>${w().result}</div><div class="gres">${L(g.result)}</div></div></div></div>
+          <div class="gttl"><span class="gnum">✨</span>${w().result}</div><div class="gres">${L(g.result)}${blog ? " " + filming()[3] : ""}</div></div></div></div>
       <button class="gsend" id="gsend">${w().send}</button>`;
     const pg = document.getElementById("pgGuide");
     pg.querySelectorAll(".gup").forEach(b => b.onclick = () => {
@@ -203,6 +234,7 @@
     document.getElementById("gclose").onclick = () => closeGuide();
     document.getElementById("gsend").onclick = send;
     pg.classList.add("show");
+    pg.querySelector(".grows").scrollTop = 0;
     clearInterval(timer); tick = 0;
     timer = setInterval(() => {   // every example changes its frame once a second (5 frames x 1 s)
       tick++;
@@ -222,7 +254,7 @@
     const err = document.getElementById("gerr" + i), max = limitOf(s);
     for (const f of files) {
       const len = typeof duration === "function" ? await duration(f) : 0;
-      if (max && len && len > max + 1) {
+      if (max && len && len > max + (blogUpload() ? 0 : 1)) {
         err.textContent = w().long.replace("{len}", typeof fmt === "function" ? fmt(len) : Math.round(len) + " с").replace("{max}", seconds(max));
         return;
       }
