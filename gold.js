@@ -112,6 +112,23 @@ h1.head.sub{margin:10px 20px 19px}
 .slideNum{min-width:145px;color:var(--gold);text-align:center;font-size:14px}
 @media(max-width:365px){.collectionTabs button{font-size:13px}.library h1{font-size:24px}}
 @media(max-height:740px){.library{gap:7px;margin-top:13px}.library h1{font-size:22px}.top{height:57px}}
+.billing{margin:auto;width:min(100%,420px);text-align:left;padding-bottom:18px}
+.billing h1{text-align:left;letter-spacing:-.8px}
+.billing p,.payNote{font-size:14px;color:#dfdcd9;line-height:1.43;margin:13px 0}
+.selectedStyle,.planCard{display:flex;align-items:center;gap:13px}
+.selectedStyle img{width:42px;height:60px;object-fit:cover;border-radius:8px}
+.selectedStyle strong,.planCard strong{display:block;font-size:17px;line-height:1.24}
+.billing small{font-size:12px;color:#cccbca;display:block;line-height:1.35;margin-top:4px}
+.selectedStyle small{margin:0 0 3px}
+.packages{display:grid;gap:10px;margin:18px 0}
+.planCard{width:100%;min-height:77px;padding:13px 15px;border-radius:20px;text-align:left;gap:9px}
+.planCard:active{background:#dfb57626}
+.planPrice{margin-left:auto;text-align:right}
+.planPrice strong{color:#ffda98;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.planCard svg{width:15px;height:15px;color:var(--gold);flex:none}
+.payNote{color:#bcb7b2;font-size:13px}
+@media(max-width:355px){.planCard{padding:11px;gap:6px}.planPrice strong{font-size:17px}.billing small{font-size:11px}}
+
 </style><main><article class=on><section></section></article></main>`
 const paths={heart:'M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z',up:'M5 15l7-7 7 7',down:'M5 9l7 7 7-7',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',go:'M3 12h18m-7-7 7 7-7 7',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14m0 3h.01',person:'M8 7a4 4 0 108 0a4 4 0 10-8 0M4 21a8 8 0 0116 0',idea:'M9 18c0-4-4-4-4-9a7 7 0 0114 0c0 5-4 5-4 9zM10 21h4',duo:'M2 4h8v16H2zM14 4h8v16h-8z',mic:'M9 6a3 3 0 016 0v6a3 3 0 01-6 0z M5 11a7 7 0 0014 0M12 18v4',x:'M5 5l14 14M5 19 19 5',expand:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',logo:'M3 19 10 5h4L7 19zM12 19l6-12 4 7-10 5z'}
 const icon=x=>'<svg viewBox="0 0 24 24" fill="'+(x==='logo'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[x]+'"/></svg>',brand='<div class=brand>'+icon('logo')+'Reels</div>',B=(a,x,c='',l='')=>'<button data-a="'+a+'" class="'+c+'" '+(l?'aria-label="'+l+'"':'')+'>'+x+'</button>',circ=(a,x,l,c='')=>B(a,icon(x),'circle glass '+c,l),gold=(a,x)=>B(a,x+icon('go'),'gold'),waves=n=>'<div class=backdrop></div><svg class=waves viewBox="0 0 365 765" preserveAspectRatio="none" fill="none">'+Array.from({length:52},(_,a)=>'<path stroke="'+(a%9===0?'#ffe0a0':'#dadbdf')+'" opacity="'+(.065+.18*Math.pow(Math.cos(a/9),4))+'" stroke-width=".9" d="M-50 '+(510+a*5)+' C130 '+(194+a*9)+' 230 '+(590-a*9)+' 415 '+(n? -80+a*6:200+a*7)+'"/>').join('')+'</svg>'
@@ -270,7 +287,7 @@ const tips=()=>L(['Менің атым … Мен … айналысамын. Б
 const language=()=>B('languages',lang==='kk'?'KZ':lang.toUpperCase(),'glass circle language','Қазақша / Русский / English')
 const favorite=()=>circ('like','heart',L('Сақтау','Сохранить','Save'),fav.has(i)?'liked':'')
 const back=()=>circ('back','left',L('Артқа','Назад','Back'))
-const choose=()=>gold('upload',L('Стильді таңдау','Выбрать стиль','Use this style'))
+const choose=()=>gold('upload',L('Видео жіберу','Отправить видео','Send video'))
 const profile=()=>L('Профиль','Профиль','Profile')
 const all=()=>groups[4].length?gold('all',sharedLabel()+' · '+groups[4].length):''
 const fail=()=>L('Қайта көріңіз','Попробуйте ещё раз','Please try again')
@@ -280,8 +297,7 @@ function libraryTools(){return language()+circ('saved','heart',L('Таңдаул
 function home(){
  const tools=libraryTools()
  const rows=topics().slice(0,4).map((x,n)=>!groups[n].length?'':B('topic'+n,'<span class="icon black">'+icon(['person','idea','duo','mic'][n])+'</span><span><strong>'+x+'</strong><small>'+subtitle()[n]+'</small></span>'+icon('right'),'option glass')).join('')
- const show=D.balance<=0||D.goldPaid||D.admin||me?.madeTotal>=2
- const account=show?B('profile',icon('person')+' '+profile()+' · '+D.balance,'black'):'<div class=fine>'+L('Қалған видео','Доступно видео','Videos left')+' · '+D.balance+'</div>'
+ const account=B('profile',icon('person')+' '+profile()+' · '+D.balance,'black')
  const admin=D.admin?'<div class=admin>'+B('admin',L('Әкімші','Админ-панель','Admin'),'text')+B('studio',L('Құралдар','Инструменты','Tools'),'text')+'</div>':''
  const quickStart=!shared&&groups[4].length&&!styles.slice(commonCount).some(v=>v&&!v.previewOnly)
   ?gold('all',L('Монтажға дайын стильдер','Стили для монтажа','Ready to edit')+' · '+groups[4].length):''
@@ -299,6 +315,35 @@ function carousel(){
  }
  return waves(0)+'<div class=top>'+B('home',icon('left')+' '+L('Тақырыптар','Темы','Topics'),'glass return')+'<div class=flex>'+language()+favorite()+'</div></div><div class="pad catalog between"><h1>'+topics()[topic]+'</h1><span class=num><b>'+(pos+1)+'</b> / '+len+'</span></div><div class=stage>'+(len>1?card(-1)+card(1):'')+card(0)+'</div><div class=dots>'+(len>1?list.map(n=>B('dot'+n,'',n===i?'lit':'',name(n))).join(''):'')+'</div><div class=caption><h2>'+name(i)+'</h2><p>'+desc(i)+'</p></div><div class=bottom><div class=actions>'+B('detail',L('Бұрын / Кейін','До / После','Before / After'),'text')+(topic===4?'':B('tip',L('Не айтамын?','Что сказать?','What to say?'),'text'))+'</div><div class="tray glass">'+(len>1?circ('prev','left','‹'):'')+choose()+(len>1?circ('next','right','›'):'')+'</div></div>'
 }
+const tariffTitle=()=>L('Тариф таңдаңыз','Выберите тариф','Choose a plan')
+function packages(){
+ const plans=D.tariffs||[]
+ const one=L('1 видео','1 видео','1 video')
+ const per=x=>money(Math.round(x.price/x.videos))
+ return '<div class="packages">'+plans.map((x,n)=>{
+  const label=lang==='en'?({mini:'Mini',start:'Start',pro:'Pro',premium:'Premium'}[x.id]||x.name):x.name
+  const volume=x.videos+' '+L('видео','видео',x.videos===1?'video':'videos')
+  const unit=x.videos===1?L('Бір рет алуға болады','Доступен один раз','One-time purchase'):
+    one+' · '+(x.price%x.videos?'≈ ':'')+per(x)
+  return B('pay'+n,'<span class="planName"><strong>'+esc(label)+'</strong><small>'+volume+'</small></span>'+
+   '<span class="planPrice"><strong>'+money(x.price)+'</strong><small>'+unit+'</small></span>'+icon('right'),'planCard glass')
+ }).join('')+'</div>'
+}
+function billing(forUpload){
+ const nameHere=forUpload?'<div class="selectedStyle"><img src="'+poster(i)+'" alt=""><span><small>'+L('Таңдаған стиліңіз','Выбранный стиль','Selected style')+'</small><strong>'+esc(name(i))+'</strong></span></div>':''
+ const summary=forUpload?'':'<div class="quote glass">'+L('Видео балансы','Баланс видео','Video balance')+'<div class=balance>'+D.balance+'</div>'+L('Жасалған видео','Готовых видео','Videos made')+' · '+(me?.madeTotal??'…')+'</div>'
+ const title=forUpload?tariffTitle():profile()
+ const hint=forUpload?L('Барлық үлгіні тегін көре аласыз. Өз видеоңызды монтаждау үшін тариф таңдаңыз.','Все примеры можно смотреть бесплатно. Для монтажа своего видео выберите тариф.','All previews are free. Choose a plan to edit your video.'):''
+ return '<div class=billing><h1>'+title+'</h1>'+summary+nameHere+
+  (forUpload?'<p>'+hint+'</p>':'<h2>'+tariffTitle()+'</h2>')+packages()+
+  '<div class=payNote>'+L('Тарифті бассаңыз, Kaspi төлем деректері Telegram чатына келеді.','Нажмите на тариф, чтобы получить реквизиты Kaspi в Telegram.','Tap a plan to receive Kaspi payment details in Telegram.')+'</div></div>'
+}
+function showPlans(){
+ if(view!=='plans')go('plans')
+ draw()
+}
+
+
 function screen(){
  if(view==='home')return home()
  if(view==='carousel')return carousel()
@@ -307,7 +352,7 @@ function screen(){
  if(/^more[01234]$/.test(view))return gallery(Number(view.slice(-1)))
  if(view==='saved')x='<h1>'+L('Таңдаулы','Избранное','Favorites')+'</h1>'+([...fav].map(styleRow).join('')||'<p>'+L('Стильді сақтау үшін жүрекшені басыңыз.','Нажмите на сердце, чтобы сохранить стиль.','Tap the heart to save a style.')+'</p>'+all())
  if(view==='tip')x='<h1>'+topics()[topic]+'</h1><div class="quote glass"><div class=eyebrow>'+L('Осылай бастаңыз','Начните так','Try this opening')+'</div><br>'+tips()+'</div>'+gold('back',L('Стильдерге өту','К стилям','Back to styles'))
- if(view==='help')x='<h1>'+L('Қалай бастаймын?','Как начать?','How to start')+'</h1><p>'+L('Блог үлгісін ашып, «Бұрын» және «Кейін» арқылы салыстырыңыз.','Откройте пример и сравните «До» и «После».','Open a blog preview to compare Before and After.')+'</p><p>'+L('Стильді таңдаған соң файлды жүктеңіз. Дайын видео Telegram-ға келеді.','Выберите стиль и загрузите файл. Готовое видео придёт в Telegram.','Choose a style and upload your file. Your edit will arrive in Telegram.')+'</p>'+all()
+ if(view==='help')x='<h1>'+L('Қалай бастаймын?','Как начать?','How to start')+'</h1><p>'+L('Блог үлгісін ашып, «Бұрын» және «Кейін» арқылы салыстырыңыз.','Откройте пример и сравните «До» и «После».','Open a blog preview to compare Before and After.')+'</p><p>'+L('Үлгілер тегін. «Видео жіберу» батырмасын басыңыз. Баланс бос болса, тариф таңдаңыз. Дайын видео Telegram-ға келеді.','Примеры бесплатны. Нажмите «Отправить видео». Если баланс пуст, выберите тариф. Готовое видео придёт в Telegram.','Previews are free. Tap Send video. If you have no credits, choose a plan. Your edit will arrive in Telegram.')+'</p>'+all()
  if(view==='detail'){
   const item=styles[i]||{},kind=before?'before':'after'
   const still=item[kind]&&(!entry(i)||blogClips.has(item.id))?previewURL(i,kind,'jpg'):poster(i)
@@ -321,10 +366,7 @@ function screen(){
     +'<div class="cinema"><img class="ambient" alt="" src="'+still+'">'+media+'</div>'
     +'<div class="playerFoot">'+(entry(i)&&(!item.id||item.previewOnly)?blogNav(toggle):toggle+choose())+'</div></div>'
  }
- if(view==='profile'){
-  const plan=x=>lang==='en'?({mini:'Mini',start:'Start',pro:'Pro',premium:'Premium'}[x.id]||x.name):x.name
-  x='<h1>'+profile()+'</h1><div class="quote glass">'+L('Видео балансы','Баланс видео','Video balance')+'<div class=balance>'+D.balance+'</div>'+L('Жасалған видео','Готовых видео','Videos made')+' · '+(me?.madeTotal??'…')+'</div><h2>'+L('Тариф таңдау','Выберите тариф','Choose a plan')+'</h2><p>'+L('Төлем туралы ақпарат чатқа келеді.','Реквизиты придут в чат.','Payment instructions will arrive in the chat.')+'</p>'+D.tariffs.map((x,n)=>B('pay'+n,'<span class=rowtext><strong>'+esc(plan(x))+'</strong><small>'+x.videos+' '+L('видео','видео',x.videos===1?'video':'videos')+'</small></span><b class=money>'+money(x.price)+'</b>'+icon('right'),'option glass')).join('')
- }
+ if(view==='profile'||view==='plans')x=billing(view==='plans')
  return waves(1)+'<div class=overlay><div class=between>'+back()+brand+(view==='detail'?favorite():view==='languages'?'<span></span>':language())+'</div>'+x+'</div>'
 }
 function draw(resume){
@@ -374,7 +416,7 @@ function localize(){
 }
 window.goldFailure=r=>{
  if(host.hidden)return false
- if(r.need==='tariffs'){D.balance=0;account()}else{error=fail();draw()}
+ if(r.need==='tariffs'){D.balance=0;showPlans()}else{error=fail();draw()}
  return true
 }
 async function act(q){
@@ -402,7 +444,7 @@ async function act(q){
   busy=false;payResult(r);return
  }else if(q==='upload'){
   if(!styles[i]||styles[i].previewOnly)return
-  if(D.balance<=0)return account()
+  if(D.balance<=0)return showPlans()
   s.querySelector('video')?.pause()
   busy=true
   try{await saving;pick(styles[i]);await $('send').onclick()}catch{error=fail();draw()}finally{busy=false}
@@ -456,9 +498,13 @@ if(D.admin)$('app').append(studio)
 document.addEventListener('visibilitychange',async()=>{
  if(document.hidden){for(const v of s.querySelectorAll('video'))v.pause();return}
  refreshTiles()
- if(view==='home'||view==='profile'){
+ if(view==='home'||view==='profile'||view==='plans'){
   const r=await api('/api/profile',{token:D.token})
-  if(r.ok&&(view==='home'||view==='profile')){me=r.me;D.balance=me.left;draw()}
+  if(r.ok&&(view==='home'||view==='profile'||view==='plans')){
+   me=r.me;D.balance=me.left
+   if(view==='plans'&&D.balance>0)pop()
+   draw()
+  }
  }
 })
 const resize=()=>{s.style.minHeight=host.clientHeight+'px'}

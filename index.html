@@ -13,7 +13,7 @@ body:not(.studioOpen) #app #empty{visibility:visible}
 #launch:after{content:"";height:2px;margin-top:10px;background:linear-gradient(90deg,transparent,#f5d297,transparent)}
 </style>
 <script>
-const goldSource=location.pathname.replace(/\/$/,"")==="/app"?"/app/gold.js?v=9":"gold.js?v=9";
+const goldSource=location.pathname.replace(/\/$/,"")==="/app"?"/app/gold.js?v=10":"gold.js?v=10";
 const goldPreload=document.createElement("link");
 goldPreload.rel="preload";goldPreload.as="script";goldPreload.href=goldSource;
 document.head.append(goldPreload);
