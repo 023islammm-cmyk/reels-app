@@ -13,7 +13,7 @@ body:not(.studioOpen) #app #empty{visibility:visible}
 #launch:after{content:"";height:2px;margin-top:10px;background:linear-gradient(90deg,transparent,#f5d297,transparent)}
 </style>
 <script>
-const goldSource=location.pathname.replace(/\/$/,"")==="/app"?"/app/gold.js?v=11":"gold.js?v=11";
+const goldSource=location.pathname.replace(/\/$/,"")==="/app"?"/app/gold.js?v=12":"gold.js?v=12";
 const goldPreload=document.createElement("link");
 goldPreload.rel="preload";goldPreload.as="script";goldPreload.href=goldSource;
 document.head.append(goldPreload);
@@ -509,9 +509,9 @@ input[type=range]{width:100%;accent-color:#FFD15C}
     <div class="bottom"><button class="cta" id="okChat"></button></div>
   </div>
 </div>
-<div class="pg" id="pgProfile"><div class="pgtop"><b id="prTitle"></b><span class="pgx glass" data-pg-close>✕</span></div><div id="prBody"></div></div>
-<div class="pg" id="pgAll" style="z-index:31"><div class="pgtop"><b id="allTitle2"></b><span class="pgx glass" data-pg-close>✕</span></div><div id="allBody"></div></div>
-<div class="pg" id="pgAdmin"><div class="pgtop"><b id="adTitle"></b><span class="pgx glass" data-pg-close>✕</span></div><div id="adBody"></div></div>
+<div class="pg" id="pgProfile"><div class="pgtop"><b id="prTitle"></b><span class="pgx glass" data-pg-close>Артқа</span></div><div id="prBody"></div></div>
+<div class="pg" id="pgAll" style="z-index:31"><div class="pgtop"><b id="allTitle2"></b><span class="pgx glass" data-pg-close>Артқа</span></div><div id="allBody"></div></div>
+<div class="pg" id="pgAdmin"><div class="pgtop"><b id="adTitle"></b><span class="pgx glass" data-pg-close>Артқа</span></div><div id="adBody"></div></div>
 <script>
 const tg = window.Telegram && Telegram.WebApp;
 const $ = id => document.getElementById(id);
@@ -1079,6 +1079,7 @@ $("send").onclick = async () => {
   started = await api("/api/start", {token: D.token, style: style.id, color, title_fx: style.tfx ? tfx : undefined});
   if (!started.ok) {
     if (window.goldFailure && window.goldFailure(started)) return;
+    if (started.need === "tariffs" && D.admin) { alert(T.app_no_balance); return; }
     if (started.need === "tariffs") { $("tarNote").textContent = T.app_no_balance; $("tarNote").style.display = "block"; open("tariffs"); }
     return;
   }
@@ -1091,7 +1092,7 @@ $("send").onclick = async () => {
 
 let GUIDEJS = null;
 function loadGuide() {
-  return GUIDEJS || (GUIDEJS = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "guide.js?v=8" : "/app/guide.js?v=8";
+  return GUIDEJS || (GUIDEJS = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "guide.js?v=9" : "/app/guide.js?v=9";
     sc.onload = ok; sc.onerror = () => { GUIDEJS = null; no(); }; document.body.append(sc); }));
 }
 // ---------- the client's own photos/logo + a short note (Nov 12); Duel needs all its videos
@@ -1277,12 +1278,22 @@ async function upload(files) {
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
 const HUES = ["#FFD15C", "#ffb38f", "#8fd3ff", "#b7f0a0", "#e3b3ff", "#ffe08f", "#8fffe0", "#ffa3c4", "#a3b8ff"];
 const money = n => Number(n).toLocaleString("ru-RU").replace(/,/g, " ") + " ₸";
-function pgOpen(id) { stop(); $(id).classList.add("show"); $(id).scrollTop = 0; }
-function pgClose(id) { $(id).classList.remove("show"); }
+function backLabel() { return adL("Артқа","Назад","Back"); }
+function pgOpen(id) {
+  const back = $(id).querySelector(".pgx");
+  if (back) back.textContent = backLabel();
+  stop(); $(id).classList.add("show"); $(id).scrollTop = 0; }
+function pgClose(id) {
+  $(id).classList.remove("show");
+  if (id === "pgAdmin") {
+    clearInterval(window._adTimer); window._adTimer = null;
+    window.dispatchEvent(new Event("panelclosed"));
+  } else if ($("pgAdmin").classList.contains("show")) refreshAdmin();
+}
 document.querySelectorAll("[data-pg-close]").forEach(x => x.onclick = () => { haptic(); pgClose(x.closest(".pg").id); });
 function setupMe() {
   $("me").style.display = "flex";
-  $("meText").textContent = T.nav_profile;  // the admin's tab opens the admin panel, as the old button did
+  $("meText").textContent = D.admin ? T.app_admin : T.nav_profile;  // the admin's tab opens the admin panel, as the old button did
   $("prTitle").textContent = T.app_profile; $("adTitle").textContent = "🛠 " + T.app_admin;
   $("me").onclick = () => { haptic("medium"); D.admin ? openAdmin() : openProfile(); };
   // Nov 16: every style's first frame is fetched at once, so switching styles never shows a black screen
@@ -1311,7 +1322,7 @@ function profileHtml(me, self) {
     + (me.made.length ? `<div class="mchips">${me.made.map(m => `<span>${esc(m.style)} <b>${m.n}</b></span>`).join("")}</div>` : `<div class="sm">${esc(T.pr_none_made)}</div>`)
     + `<div class="sm">${esc(T.pr_in_chat)}</div></div>`;
   if (D.freeDay) h += `<div class="glass card2"><b>${esc(D.freeDay)}</b></div>`;  // Nov 22 free day
-  h += `<div class="glass card2"><h4>${esc(me.left > 0 ? T.pr_buy_title : T.pr_choose)}</h4>${tariffRows(me)}<div class="hint2">♾️ ${T.pr_hint}</div></div>`;
+  if (self) h += `<div class="glass card2"><h4>${esc(me.left > 0 ? T.pr_buy_title : T.pr_choose)}</h4>${tariffRows(me)}<div class="hint2">♾️ ${T.pr_hint}</div></div>`;
   return h;
 }
 function wireTariffs(box) {
@@ -1328,7 +1339,13 @@ function payResult(r) {
 async function openProfile(userId) {
   const r = userId ? await api("/api/admin/user", {token: D.token, id: userId}) : await api("/api/profile", {token: D.token});
   if (!r.ok) return;
+  $("prTitle").textContent = userId ? adL("Клиент","Клиент","Client") : T.app_profile;
   $("prBody").innerHTML = profileHtml(r.me, !userId);
+  if (userId && ADM) {
+    const paid = (ADM.purchases || []).filter(p=>p.id === userId);
+    $("prBody").insertAdjacentHTML("beforeend", `<div class="glass card2"><h4>${adL("Сатып алу тарихы","История покупок","Purchase history")} · ${paid.length}</h4>` +
+      paid.map(p=>`<div class="pnRow"><span>${esc(p.tariff)} · ${esc(p.date)}</span><b>${Number(p.amount).toLocaleString("ru-RU")} ₸</b></div>`).join("") + "</div>");
+  }
   if (!userId) wireTariffs($("prBody")); else $("prBody").querySelectorAll("[data-tar]").forEach(x => x.style.cursor = "default");
   pgOpen("pgProfile");
   if (userId) adminJs().then(() => window.panelClient($("prBody"), userId)).catch(() => {});  // Nov 21: add videos, write, block
@@ -1336,21 +1353,37 @@ async function openProfile(userId) {
 // Nov 21 (owner): «⚙️ Әкімші панелі» lives in admin.js, loaded only for the admin
 let ADMJS = null;
 function adminJs() {
-  return ADMJS || (ADMJS = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "admin.js" : "/app/admin.js";
+  return ADMJS || (ADMJS = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = HOSTED ? "admin.js?v=2" : "/app/admin.js?v=2";
     sc.onload = ok; sc.onerror = () => { ADMJS = null; no(); }; document.body.append(sc); }));
 }
 let ADM = null;
 // Nov 16 (owner): «Тіркелген» opens everyone who pressed /start, newest first; tap = that person's profile
+let activeList = 1;
+function audience() {
+  const signed = ADM.signups || [];
+  switch(activeList) {
+    case 0: return signed;
+    case 2: return signed.filter(u=>u.today);
+    case 3: return signed.filter(u=>u.stopped);
+    case 4: return signed.filter(u=>u.blocked);
+    case 5: return [...new Map((ADM.purchases || []).map(p=>[p.id,{...p,created:p.date}])).values()];
+    default: return ADM.all;
+  }
+}
 function drawAll() {
+  const items = audience();
+  const label = $("adCounts").children[activeList]?.querySelector("span")?.textContent || T.ad_all;
+  $("allTitle2").textContent = label.replace(" ›","")+" · "+items.length;
   const q = ($("allFind") ? $("allFind").value : "").trim().toLowerCase();
-  const list = ADM.all.filter(u => !q || String(u.id).includes(q) || (u.name || "").toLowerCase().includes(q) || (u.username || "").toLowerCase().includes(q));
+  const list = items.filter(u => !q || String(u.id).includes(q) || (u.name || "").toLowerCase().includes(q) || (u.username || "").toLowerCase().includes(q));
   $("allList").innerHTML = list.length ? list.map(u => `<div class="urow" data-uid="${u.id}"><div class="a" style="background:${HUES[u.id % HUES.length]}">${esc((u.name || "?").charAt(0).toUpperCase())}</div>`
-    + `<div class="n"><b>${esc(u.name)}${u.username ? ` <span>@${esc(u.username)}</span>` : ""}</b><span>ID ${u.id} · ${esc(u.created)}</span></div>`
-    + `<div class="c">${u.left > 0 ? `${u.left}<small>${esc(u.tariff)}</small>` : `<small>${esc(T.ad_no_tariff)}</small>`}</div></div>`).join("")
+    + `<div class="n"><b>${esc(u.name)}${u.username ? ` <span>@${esc(u.username)}</span>` : ""}</b><span>ID ${u.id} · ${esc(activeList===3 ? u.stopped : u.created)}</span></div>`
+    + `<div class="c">${activeList!==1 ? "›" : u.left > 0 ? `${u.left}<small>${esc(u.tariff)}</small>` : `<small>${esc(T.ad_no_tariff)}</small>`}</div></div>`).join("")
     : `<div class="none">${esc(T.ad_empty)}</div>`;
   $("allList").querySelectorAll("[data-uid]").forEach(x => x.onclick = () => { haptic(); openProfile(Number(x.dataset.uid)); });
 }
-function openAll() {
+function openAll(index=1) {
+  activeList = index;
   $("allTitle2").textContent = `${T.ad_all} · ${ADM.all.length}`;
   $("allBody").innerHTML = `<input class="find glass" id="allFind" type="search" placeholder="🔎 ${esc(T.ad_search)}" style="margin-top:0">`
     + `<div class="col2 glass allrow" id="allList"></div>`;
@@ -1369,14 +1402,17 @@ function drawOverview() {
   const wrap = $("adOverview");
   if (!wrap) return;
   const r = ADM;
-  const tile = (label,value) => `<div class="glass"><strong>${value ?? 0}</strong>${label}</div>`;
+  const tile = (label,value) => `<button class="glass" type="button"><strong>${value ?? 0}</strong><span>${label}</span></button>`;
   $("adCounts").innerHTML =
     tile(adL("Барлық тіркелгендер","Всего регистраций","Total sign-ups"),r.signed) +
-    tile(adL("Қолжетімді оқырман ›","Доступны ›","Reachable ›"),r.registered) +
+    tile(adL("Қолжетімді оқырман","Доступны","Reachable"),r.registered) +
     tile(adL("Бүгін қосылды","Новые за сегодня","Joined today"),"+"+(r.joined ?? r.today ?? 0)) +
     tile(adL("Ботты бұғаттады","Заблокировали бота","Blocked the bot"),r.botBlocked) +
     tile(adL("Әкімші бұғаттады","Заблокированы админом","Blocked by admin"),r.adminBlocked) +
     tile(adL("Тариф алғандар","Покупатели","Buyers"),r.buyers);
+  Array.from($("adCounts").children).forEach((item,index)=>{
+    item.onclick=()=>{haptic();openAll(index);};
+  });
   const clients = $("adCounts").children[1];
   clients.id = "adAllBtn";
   clients.classList.add("tap");
@@ -1407,12 +1443,23 @@ async function refreshAdmin() {
   if ($("pgAll").classList.contains("show")) { $("allTitle2").textContent = `${T.ad_all} · ${ADM.all.length}`; drawAll(); }
 }
 async function openAdmin() {
-  const r = await api("/api/admin", {token: D.token});
-  if (!r.ok) return;
+  $("adTitle").textContent=adL("Әкімші","Администратор","Admin");
+  $("adBody").textContent=adL("Жүктелуде…","Загрузка…","Loading…");
+  pgOpen("pgAdmin");
+  const r = await api("/api/admin", {token: D.token}).catch(()=>null);
+  if (!$("pgAdmin").classList.contains("show")) return;
+  if (!r || !r.ok) { $("adBody").textContent=T.app_failed; return; }
   ADM = r;
   $("adBody").innerHTML = `<section id="adOverview">
     <style>#adCounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-    #adCounts>div{padding:12px;font-size:12px;border-radius:15px}#adCounts strong{display:block;font-size:24px;color:#f1d198}
+    #adCounts>button{position:relative;text-align:left;cursor:pointer;font:inherit;color:#dedbda;padding:14px 12px;font-size:12px;border-radius:18px;line-height:1.3}
+    #adCounts>button:after{position:absolute;right:13px;top:13px;content:"›";color:#d8be95;font-size:19px}
+    #adCounts>button:first-child{background:linear-gradient(115deg,#ceac72,#ffebbf,#e0bc84);color:#2a2114}
+    #adCounts>button:first-child strong,#adCounts>button:first-child:after{color:inherit}
+    #adCounts strong{display:block;font-size:27px;letter-spacing:-1px;color:#f3d89e;margin-bottom:6px}
+    #adCounts>button:active{transform:scale(.97)}#adPurchases{border-radius:18px}
+    #adOverview summary{list-style:none}#adOverview summary::-webkit-details-marker{display:none}
+    #adOverview summary:after{content:"＋";float:right}#adOverview details[open] summary:after{content:"−"}
     #adOverview summary{padding:15px 4px;font-weight:650;color:#f6d7a1;cursor:pointer}#adPurchases{max-height:290px;overflow:auto}
     #adPurchases .n{overflow-wrap:anywhere}#adPurchases strong{white-space:nowrap;color:#efd096;font-size:14px}
     #adOverview .find{margin:0 0 8px}#adOverview{margin-bottom:14px}</style>
@@ -1429,7 +1476,6 @@ async function openAdmin() {
   $("adFind").oninput = $("adQuery").oninput = drawAdminLists;
 
   drawAdminLists();
-  pgOpen("pgAdmin");
   if (!window._adTimer) window._adTimer = setInterval(refreshAdmin, 15000);
   adminJs().then(() => window.panelTiles($("adBody"))).catch(() => {});
 }

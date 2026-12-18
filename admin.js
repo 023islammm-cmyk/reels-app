@@ -39,9 +39,9 @@ textarea.pnIn{min-height:110px;resize:vertical}
   const st = document.createElement("style"); st.textContent = css; document.head.append(st);
   const page = document.createElement("div");
   page.className = "pg"; page.id = "pgPanel"; page.style.zIndex = 31;
-  page.innerHTML = `<div class="pgtop"><b id="pnTitle"></b><span class="pgx glass" id="pnClose">✕</span></div><div id="pnBody"></div>`;
+  page.innerHTML = `<div class="pgtop"><b id="pnTitle"></b><span class="pgx glass" id="pnClose">Артқа</span></div><div id="pnBody"></div>`;
   document.body.append(page);
-  $("pnClose").onclick = () => { haptic(); pgClose("pgPanel"); if (window.openAdmin && $("pgAdmin").classList.contains("show")) openAdmin(); };
+  $("pnClose").onclick = () => { haptic(); pgClose("pgPanel");  };
 
   const call = (action, args, confirm) => api("/api/admin/do", {token: D.token, action, args: args || {}, confirm: !!confirm});
   function toast(text) {
@@ -50,8 +50,12 @@ textarea.pnIn{min-height:110px;resize:vertical}
   }
   function sheet(html) {
     const dim = document.createElement("div"); dim.className = "pnDim";
-    dim.innerHTML = `<div class="pnSheet">${html}</div>`;
-    dim.onclick = e => { if (e.target === dim) dim.remove(); };
+    dim.innerHTML = `<div class="pnSheet"><button class="panelBack" type="button">${backLabel()}</button>${html}</div>`;
+    dim.querySelector(".panelBack").onclick = () => {
+      const cancel=dim.querySelector("[data-no]");
+      if(cancel) cancel.click(); else dim.remove();
+    };
+    dim.onclick = e => { if (e.target === dim) dim.querySelector(".panelBack").click(); };
     document.body.append(dim); return dim;
   }
   function ask(question) {
@@ -70,11 +74,11 @@ textarea.pnIn{min-height:110px;resize:vertical}
     if (r.done) toast("✅ " + r.done);
     return r;
   }
-  function open(title, html) { $("pnTitle").textContent = title; $("pnBody").innerHTML = html; pgOpen("pgPanel"); return $("pnBody"); }
+  function open(title, html) { $("pnTitle").textContent = title.slice(title.indexOf(' ')+1); $("pnBody").innerHTML = html; pgOpen("pgPanel"); return $("pnBody"); }
 
   // ---------- the tiles on the admin page
   window.panelTiles = async function (box) {
-    const q = await call("order_list", {kind: "failed"});
+    const q = await call("order_list", {kind: "failed"}).catch(()=>null);
     const failed = q && q.ok ? q.counts.failed : 0, queue = q && q.ok ? q.counts.queue : 0;
     const tiles = [
       ["👥", "Клиенттер", "іздеу, видео қосу, жазу", () => openAll()],
@@ -87,15 +91,26 @@ textarea.pnIn{min-height:110px;resize:vertical}
       ["✍️", "Мәтіндер", "бот сөздерін өзгерту", texts],
     ];
     const grid = document.createElement("div"); grid.className = "pnTiles";
-    grid.innerHTML = tiles.map((t, i) => `<div class="pnTile glass" data-tile="${i}">${t[4] ? `<em>${t[4]}</em>` : ""}<i>${t[0]}</i><b>${t[1]}</b><span>${esc(t[2])}</span></div>`).join("");
+    const icons = [
+      "M15 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M12 6a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0 M16 3a3.5 3.5 0 0 1 0 7 M18 13q4 1 4 6",
+      "M3 4h18v16H3z M3 9h18 M7 4l3 5 M14 4l3 5 M10 12l5 2.5-5 2.5Z",
+      "M12 2 2 7l10 5 10-5Z M2 12l10 5 10-5 M2 17l10 5 10-5",
+      "M2 5h20v14H2Z M2 10h20 M6 15h4",
+      "M3 10l17-7v17L3 14z M7 16l1 5h4l-1-4",
+      "M3 3v18h18 M8 17V9 M13 17v-5 M18 17V5",
+      "M3 3h18v7H3z M3 14h18v7H3z M7 6v1 M7 17v1",
+      "M4 6V3h16v3 M12 3v18 M8 21h8"
+    ];
+    grid.innerHTML = tiles.map((t, i) => `<div class="pnTile glass" data-tile="${i}">${t[4] ? `<em>${t[4]}</em>` : ""}<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg></i><b>${t[1]}</b><span>${esc(t[2])}</span></div>`).join("");
     grid.querySelectorAll("[data-tile]").forEach(x => x.onclick = () => { haptic(); tiles[Number(x.dataset.tile)][3](); });
     const first = box.querySelector(".stats4"); first ? first.after(grid) : box.prepend(grid);
   };
 
   // ---------- 👥 a client (added under the profile the admin opens)
   window.panelClient = async function (box, id) {
+    box.dataset.clientId = String(id);
     const r = await call("client_card", {client_id: id});
-    if (!r || !r.ok) return;
+    if (!r || !r.ok || box.dataset.clientId !== String(id)) return;
     const card = document.createElement("div"); card.className = "glass card2";
     card.innerHTML = `<h4>Әкімші әрекеттері${r.blocked ? " · 🚫 бұғатталған" : ""}</h4>`
       + `<div class="pnBtns"><button class="pnB gold" data-add>➕ Видео қосу</button><button class="pnB" data-write>✉️ Клиентке жазу</button>`
@@ -127,11 +142,11 @@ textarea.pnIn{min-height:110px;resize:vertical}
   }
 
   // ---------- 🎬 orders
-  async function orders(kind) {
-    const r = await call("order_list", {kind});
+  async function orders(kind, before=0, trail=[]) {
+    const r = await call("order_list", {kind,before});
     if (!r || !r.ok) return toast("Болмады");
     const tab = (k, label) => `<span class="pnTab${k === kind ? " on" : ""}" data-k="${k}">${label}</span>`;
-    let h = `<div class="pnTabs">${tab("queue", `Кезекте ${r.counts.queue}`)}${tab("failed", `Қате ${r.counts.failed}`)}${tab("recent", "Соңғы")}</div>`;
+    let h = `<div class="pnTabs">${tab("queue", `Кезекте ${r.counts.queue}`)}${tab("failed", `Қате ${r.counts.failed}`)}${tab("recent", "Тарих")}</div>`;
     h += r.orders.length ? r.orders.map(o => `<div class="glass pnCard"><div class="pnRow"><b style="text-align:left">№${o.id} · ${esc(o.style)}</b><span>${esc(o.when)}</span></div>`
       + `<div class="pnSm">${esc(o.client)} · ${esc(o.statusText)}${o.seconds ? ` · ${o.seconds} с` : ""}</div>`
       + (o.error ? `<div class="pnErr">Себебі: ${esc(o.error)}</div>` : "")
@@ -139,7 +154,12 @@ textarea.pnIn{min-height:110px;resize:vertical}
       + `<button class="pnB" data-write="${o.clientId}" data-name="${esc(o.client)}">✉️ Клиентке жазу</button>`
       + `<button class="pnB${o.canRetry ? " full" : ""}" data-who="${o.clientId}">👤 Клиент</button></div></div>`).join("")
       : `<div class="glass pnCard pnSm">Бұл жерде тапсырыс жоқ</div>`;
+    if (trail.length || r.before) h+=`<div class="pnBtns">${trail.length ? '<button class="pnB" data-newer>Жаңалары</button>' : ''}${r.before ? '<button class="pnB gold" data-older>Бұрынғылары</button>' : ''}</div>`;
+    if (!$("pgAdmin").classList.contains("show")) return;
     const box = open("🎬 Тапсырыстар", h);
+    const older=box.querySelector("[data-older]"), newer=box.querySelector("[data-newer]");
+    if (older) older.onclick=()=>orders(kind,r.before,[...trail,before]);
+    if (newer) newer.onclick=()=>orders(kind,trail[trail.length-1],trail.slice(0,-1));
     box.querySelectorAll("[data-k]").forEach(x => x.onclick = () => { haptic(); orders(x.dataset.k); });
     box.querySelectorAll("[data-retry]").forEach(x => x.onclick = async () => { if (await act("retry_order", {order_id: Number(x.dataset.retry)})) orders("queue"); });
     box.querySelectorAll("[data-write]").forEach(x => x.onclick = () => writeTo(Number(x.dataset.write), x.dataset.name));

@@ -15,20 +15,20 @@ h1,h2,p{margin:0}h1{font-size:32px;line-height:1.09;letter-spacing:-1.45px;font-
 @media(max-width:1160px){main{padding-top:14px}article{display:none;width:min(390px,100%)}article.on{display:block}header{display:none}#tabs{display:flex;gap:6px;justify-content:center;padding-top:12px}#tabs button{padding:10px 18px;font-size:14px;border-radius:24px;background:#ffffff0c}#tabs .on{color:#211808;background:#f6d699}}
 @media(max-width:380px){.pad{padding:0 14px}.sheet{padding:16px}.sheet p{font-size:12px}.option{gap:8px}.option small{font-size:11px}.top{padding:0 12px}.switch button{padding:0 12px}.intro h1{font-size:30px}.catalog h1{font-size:25px}.gold{font-size:14px}}
  
-main{padding:20px 0}article{width:min(100%,390px)}.return{padding:11px 16px 11px 10px;font-size:14px}.return svg{width:18px}.hidden{display:none}.dots{height:20px;margin:10px 0}.dots button{position:relative}.dots button:before{content:'';position:absolute;inset:-10px -3px}.catalog h1{font-size:clamp(21px,6.4vw,26px)}.num{flex:none}.actions{gap:28px;margin-bottom:6px}.actions .text{font-size:14px}.poster:not(.left,.right){animation:appear .26s ease-out}@keyframes appear{from{opacity:.55;translate:0 5px}}@media(max-width:500px){main{padding:0}article.on{width:100%}section{border-radius:0;height:max(750px,100dvh);box-shadow:none}.stage{height:clamp(335px,calc(100dvh - 430px),430px)}.poster{height:100%;width:auto;aspect-ratio:207/332}.intro{margin:clamp(15px,calc(100dvh - 750px),54px) 0 24px}.option{margin:clamp(10px,calc(100dvh - 751px),18px) 0}}@media(max-width:360px){.intro{margin:10px 0}.option{min-height:70px}.tray{gap:4px}.tray .gold{font-size:13px}.pad{padding:0 12px}.option{padding:10px}}
+main{padding:20px 0}article{width:min(100%,390px)}section:has(.collectionTabs){overflow:clip}.bottom [data-a=admin],.bottom [data-a=profile]{min-height:50px;margin-bottom:9px}.bottom:has([data-a=admin]),.bottom:has([data-a=profile]){position:sticky;bottom:0;background:linear-gradient(transparent,#101113ec 24%,#101113);z-index:5;padding-bottom:5px}.return{padding:11px 16px 11px 10px;font-size:14px}.return svg{width:18px}.hidden{display:none}.dots{height:20px;margin:10px 0}.dots button{position:relative}.dots button:before{content:'';position:absolute;inset:-10px -3px}.catalog h1{font-size:clamp(21px,6.4vw,26px)}.num{flex:none}.actions{gap:28px;margin-bottom:6px}.actions .text{font-size:14px}.poster:not(.left,.right){animation:appear .26s ease-out}@keyframes appear{from{opacity:.55;translate:0 5px}}@media(max-width:500px){main{padding:0}article.on{width:100%}section{border-radius:0;height:max(750px,100dvh);box-shadow:none}.stage{height:clamp(335px,calc(100dvh - 430px),430px)}.poster{height:100%;width:auto;aspect-ratio:207/332}.intro{margin:clamp(15px,calc(100dvh - 750px),54px) 0 24px}.option{margin:clamp(10px,calc(100dvh - 751px),18px) 0}}@media(max-width:360px){.intro{margin:10px 0}.option{min-height:70px}.tray{gap:4px}.tray .gold{font-size:13px}.pad{padding:0 12px}.option{padding:10px}}
 @media(max-width:500px){main{padding:0!important}}.poster:not(.left,.right){animation:none}
 :host([hidden]){display:none!important}:host{display:block;container-type:inline-size}main{padding:0!important}article.on{display:block;width:100%;max-width:480px}section{height:auto;min-height:100%;border-radius:0;box-shadow:none;display:flex;flex-direction:column}
 .top{height:69px;flex:none;padding:0 16px}.top .flex{gap:7px}.circle{width:40px;height:40px}.language{font-size:13px;letter-spacing:.5px;color:var(--gold);width:46px}
 .bottom{position:static;margin:auto 17px 0;padding:14px 0 16px}.intro{margin:9px 0 16px}.intro h1{font-size:30px}.intro p{max-width:300px}.option{margin:9px 0;min-height:70px;padding:11px}.option small{font-size:12px}.option strong{font-size:15px}
 .stage{height:clamp(252px,40dvh,350px);margin-top:15px}.poster{height:100%;width:auto;aspect-ratio:207/332}.dots{margin:6px 0}.caption h2{font-size:24px}.bottom .gold{margin-top:9px}.tray .gold{margin:0}.tray{margin-top:8px}.actions{margin-bottom:0}.overlay{position:relative;flex:1;min-height:100%;background:#101013bb}.overlay h1{margin:17px 0 12px}
-.money{color:var(--gold);margin-left:auto;white-space:nowrap}.rowtext{flex:1}.langlist{padding:12px}.langlist b{color:var(--gold)}.balance{font-size:38px;color:var(--gold)}.admin{margin:8px auto;display:flex;gap:12px;justify-content:center}.admin button{min-height:42px;border-radius:14px;padding:0 14px}.admin button:first-child{color:#241b0d;background:linear-gradient(105deg,#cba663,#ffe8b6);font-weight:700;flex:1}.admin button+button{border:1px solid #cba66355}.num{white-space:nowrap}.bottom .black{height:44px}.error{padding:14px;color:#ffcf83}.catalog h1{font-size:23px}
+.money{color:var(--gold);margin-left:auto;white-space:nowrap}.rowtext{flex:1}.langlist{padding:12px}.langlist b{color:var(--gold)}.balance{font-size:38px;color:var(--gold)}.num{white-space:nowrap}.bottom .black{height:44px}.error{padding:14px;color:#ffcf83}.catalog h1{font-size:23px}
 @media(max-width:355px){.brand{font-size:18px}.brand svg{width:21px}.top{padding:0 10px}.top .flex{gap:5px}.option{padding:9px}.tray .circle{width:38px;height:38px}.tray .gold{font-size:13px}.actions{gap:14px}}
 /* Keep the source frame intact. The poster extends under any spare space. */
 :host(.preview){overflow:hidden;container-type:size}
 :host(.preview) main,:host(.preview) article.on,:host(.preview) section{width:100%;max-width:none;height:100%;min-height:0!important}
 .player{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;width:100%;min-height:0;flex:1;overflow:hidden;background:#141416}
-.playerHead{padding:6px 12px;display:grid;grid-template-columns:40px 1fr 40px;gap:8px;align-items:center;text-align:center}
-.playerHead h1{font-size:19px;letter-spacing:-.55px;margin:0}
+.playerHead{padding:6px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) 40px;gap:8px;align-items:center;text-align:center}
+.playerHead .return{font-size:12px;padding:9px 10px 9px 5px}.playerHead h1{font-size:19px;letter-spacing:-.55px;margin:0}
 .playerHead p{font-size:12px;line-height:16px;margin:3px 0 0;color:#cbc7bf}
 .cinema{position:relative;overflow:hidden;isolation:isolate;container-type:size;display:grid;place-items:center}
 .cinema .ambient{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(22px) saturate(1.12);pointer-events:none;z-index:-1}
@@ -296,7 +296,7 @@ const desc=n=>entry(n)?L(...entry(n).slice(4)):L(['Негізгі сөздер �
 const tips=()=>L(['Менің атым … Мен … айналысамын. Блогымда … көрсетемін.','Бастаған кезде маған осы бір кеңес жетіспеді …','Екеуін де сынап көрдім. Біріншісі … үшін, екіншісі … үшін ыңғайлы.','Сіз … білдіңіз бе? Мысал келтірейін …'],['Меня зовут … Я занимаюсь … В этом блоге я покажу …','Когда я начинал, мне не хватало одного совета …','Я попробовал оба варианта. Первый подойдёт для …, второй для …','А вы знали, что …? Вот пример …'],['My name is … I work in … Here I’ll show you …','One tip I wish I had when I started is …','I tried both. The first works for … The second works for …','Did you know …? Here’s an example …'])[topic]
 const language=()=>B('languages',lang==='kk'?'KZ':lang.toUpperCase(),'glass circle language','Қазақша / Русский / English')
 const favorite=()=>circ('like','heart',L('Сақтау','Сохранить','Save'),fav.has(i)?'liked':'')
-const back=()=>circ('back','left',L('Артқа','Назад','Back'))
+const back=()=>B('back',icon('left')+L('Артқа','Назад','Back'),'glass return')
 const choose=()=>gold('upload',L('Видео жіберу','Отправить видео','Send video'))
 const profile=()=>L('Профиль','Профиль','Profile')
 const all=()=>groups[4].length?gold('all',sharedLabel()+' · '+groups[4].length):''
@@ -307,14 +307,15 @@ function libraryTools(){return language()+circ('saved','heart',L('Таңдаул
 function home(){
  const tools=libraryTools()
  const rows=topics().slice(0,4).map((x,n)=>!groups[n].length?'':B('topic'+n,'<span class="icon black">'+icon(['person','idea','duo','mic'][n])+'</span><span><strong>'+x+'</strong><small>'+subtitle()[n]+'</small></span>'+icon('right'),'option glass')).join('')
- const account=B('profile',icon('person')+' '+profile()+' · '+D.balance,'black')
- const admin=D.admin?'<div class=admin>'+B('admin',L('Әкімші панелі','Админ-панель','Admin panel'),'text')+B('studio',L('Құралдар','Инструменты','Tools'),'text')+'</div>':''
+ const account=D.admin
+  ?B('admin',icon('person')+' '+L('Әкімші','Администратор','Admin'),'gold')
+  :B('profile',icon('person')+' '+profile()+' · '+D.balance,'black')
  const quickStart=!shared&&groups[4].length&&!styles.slice(commonCount).some(v=>v&&!v.previewOnly)
   ?gold('all',L('Монтажға дайын стильдер','Стили для монтажа','Ready to edit')+' · '+groups[4].length):''
- const tabs='<div class="glass switch collectionTabs">'+B('blog',L('Блог стильдері','Для блога','Blog styles'),shared?'':'selected')+B('shared',sharedLabel(),shared?'selected':'')+'</div>'
+ const tabs=(shared?'<div class=pad>'+B('blog',icon('left')+L('Артқа','Назад','Back'),'glass return')+'</div>':'')+'<div class="glass switch collectionTabs">'+B('blog',L('Блог стильдері','Для блога','Blog styles'),shared?'':'selected')+B('shared',sharedLabel(),shared?'selected':'')+'</div>'
  const library='<div class=library><h1 class=head>'+L('Блог стилін таңдаңыз','Выберите стиль блога','Choose a blog style')+'</h1><div class="groups v3">'+shelves.map(shelf).join('')+'</div></div>'
  const common='<div class=pad><div class=intro><h1>'+L('Не түсіргіңіз келеді?','Что хотите снять?','What will you film?')+'</h1></div>'+rows+all()+'</div>'
- return waves(1)+'<div class=top>'+brand+'<div class=flex>'+tools+'</div></div>'+admin+tabs+(shared?common:library)+'<div class=bottom>'+account+quickStart+'</div>'
+ return waves(1)+'<div class=top>'+brand+'<div class=flex>'+tools+'</div></div>'+tabs+(shared?common:library)+'<div class=bottom>'+account+quickStart+'</div>'
 }
 function carousel(){
  const list=groups[topic],pos=list.indexOf(i),len=list.length
@@ -323,7 +324,7 @@ function carousel(){
   if(len===2&&d&&((d<0)===(pos===0)))return ''
   return B(d<0?'prev':d?'next':'detail','<img alt="'+name(n)+'" src="'+poster(n)+'">'+(d?'':'<span class="circle glass">'+icon('expand')+'</span>'),'poster '+(d<0?'left':d?'right':''))
  }
- return waves(0)+'<div class=top>'+B('home',icon('left')+' '+L('Тақырыптар','Темы','Topics'),'glass return')+'<div class=flex>'+language()+favorite()+'</div></div><div class="pad catalog between"><h1>'+topics()[topic]+'</h1><span class=num><b>'+(pos+1)+'</b> / '+len+'</span></div><div class=stage>'+(len>1?card(-1)+card(1):'')+card(0)+'</div><div class=dots>'+(len>1?list.map(n=>B('dot'+n,'',n===i?'lit':'',name(n))).join(''):'')+'</div><div class=caption><h2>'+name(i)+'</h2><p>'+desc(i)+'</p></div><div class=bottom><div class=actions>'+B('detail',L('Бұрын / Кейін','До / После','Before / After'),'text')+(topic===4?'':B('tip',L('Не айтамын?','Что сказать?','What to say?'),'text'))+'</div><div class="tray glass">'+(len>1?circ('prev','left','‹'):'')+choose()+(len>1?circ('next','right','›'):'')+'</div></div>'
+ return waves(0)+'<div class=top>'+B('home',icon('left')+' '+L('Артқа','Назад','Back'),'glass return')+'<div class=flex>'+language()+favorite()+'</div></div><div class="pad catalog between"><h1>'+topics()[topic]+'</h1><span class=num><b>'+(pos+1)+'</b> / '+len+'</span></div><div class=stage>'+(len>1?card(-1)+card(1):'')+card(0)+'</div><div class=dots>'+(len>1?list.map(n=>B('dot'+n,'',n===i?'lit':'',name(n))).join(''):'')+'</div><div class=caption><h2>'+name(i)+'</h2><p>'+desc(i)+'</p></div><div class=bottom><div class=actions>'+B('detail',L('Бұрын / Кейін','До / После','Before / After'),'text')+(topic===4?'':B('tip',L('Не айтамын?','Что сказать?','What to say?'),'text'))+'</div><div class="tray glass">'+(len>1?circ('prev','left','‹'):'')+choose()+(len>1?circ('next','right','›'):'')+'</div></div>'
 }
 const tariffTitle=()=>L('Тариф таңдаңыз','Выберите тариф','Choose a plan')
 function packages(){
@@ -349,6 +350,7 @@ function billing(forUpload){
   '<div class=payNote>'+L('Тарифті бассаңыз, Kaspi төлем деректері Telegram чатына келеді.','Нажмите на тариф, чтобы получить реквизиты Kaspi в Telegram.','Tap a plan to receive Kaspi payment details in Telegram.')+'</div></div>'
 }
 function showPlans(){
+ if(D.admin){error=L('Монтажға қолжетімді видео жоқ','Нет доступных видео для монтажа','No edits available');draw();return}
  if(view!=='plans')go('plans')
  draw()
 }
@@ -421,7 +423,7 @@ async function account(){
 }
 function localize(){
  document.documentElement.lang=lang
- D.lang=lang
+ D.lang=lang;D.goldLang=lang
  T={...D.t,app_uploading:L('Видео жүктелуде','Видео загружается','Uploading video'),app_cancel:L('Тоқтату','Отмена','Cancel'),app_keep_open:L('Қолданбаны жаппаңыз','Не закрывайте приложение','Keep this screen open'),app_left:L('қалды','осталось','left'),app_failed:fail(),app_too_big:L('Файл тым үлкен','Файл слишком большой','File too large'),app_back:L('Артқа','Назад','Back'),app_other_video:L('Басқа видео','Другое видео','Choose another video'),app_accepted:L('Видео қабылданды','Видео принято','Video received'),app_accepted_text:L('Дайын видео чатқа келеді.','Готовое видео придёт в чат.','Your edit will arrive in the chat.'),app_to_chat:L('Чатқа оралу','Вернуться в чат','Back to chat')}
 }
 window.goldFailure=r=>{
@@ -445,8 +447,10 @@ async function act(q){
   const selected=lang
   saving=saving.then(()=>api('/api/gold/language',{token:D.token,lang:selected})).then(r=>{if(!r.ok&&selected===lang){error=fail();draw()}})
  }else if(q==='profile')return account()
- else if(q==='admin'&&D.admin)return openAdmin()
- else if(q==='studio'&&D.admin){if(typeof enterStudio==='function')enterStudio();for(const v of s.querySelectorAll('video'))v.pause();host.hidden=true;studio.hidden=false;stop();return}
+ else if(q==='admin'&&D.admin){
+  for(const v of s.querySelectorAll('video'))v.pause()
+  return openAdmin()
+ }
  else if(q.startsWith('pay')){
   busy=true
   await saving
@@ -454,7 +458,7 @@ async function act(q){
   busy=false;payResult(r);return
  }else if(q==='upload'){
   if(!styles[i]||styles[i].previewOnly)return
-  if(D.balance<=0)return showPlans()
+  if(!D.admin&&D.balance<=0)return showPlans()
   s.querySelector('video')?.pause()
   busy=true
   try{await saving;pick(styles[i]);await $('send').onclick()}catch{error=fail();draw()}finally{busy=false}
@@ -495,16 +499,40 @@ body.goldMode .pg,body.goldMode #pgGuide{background:radial-gradient(ellipse at 9
 body.goldMode .pg .glass,body.goldMode .pnTile,body.goldMode .pnCard,body.goldMode #pgGuide .grow{background:linear-gradient(130deg,#ffffff1e,#ffffff08);border:1px solid #ffffff33;box-shadow:inset 0 1px 1px #fff4,0 8px 20px #0003}
 body.goldMode .pg .pnB.gold,body.goldMode #pgGuide .gsend,body.goldMode .cta{background:linear-gradient(108deg,#c79749,#ffebbd,#d7a659);color:#19140d}
 body.goldMode .pg .pnTile b,body.goldMode .pg h4{color:#f1ce92}
-#goldReturn{position:absolute;top:calc(var(--top) + 60px);left:12px;z-index:6;border-radius:22px;padding:10px 16px;background:#141416c9;color:#ffdc98;border:1px solid #fff5}
+body.goldMode .pg{--gold:#efce93;--muted:#b5b5bb;--line:#ffffff1c;background:radial-gradient(85% 390px at 100% 0,#48484a66,transparent),radial-gradient(55% 480px at 0 50%,#b0956320,transparent),#101113}
+body.goldMode .pg .pgtop{position:sticky;top:calc(0px - var(--top) - 14px);padding:calc(10px + var(--top)) 14px 11px;margin:calc(0px - var(--top) - 14px) -14px 16px;z-index:9;display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:16px;background:#101113ec;backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
+body.goldMode .pg .pgtop b{font-size:17px;letter-spacing:-.45px;line-height:1.2}
+body.goldMode .pg .pgx,body.goldMode .pnSheet .panelBack{width:auto;height:39px;display:flex;align-items:center;gap:6px;flex:none;padding:0 14px 0 10px;font:600 14px system-ui;color:#ffdfa5;border:1px solid #edcf983b;border-radius:24px;background:#dec18f0f}
+body.goldMode .pg .pgx:before,body.goldMode .panelBack:before{content:"";display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:0 0 1.8px 1.8px;transform:rotate(45deg)}
+body.goldMode .pg .glass{box-shadow:inset 0 1px #ffffff0c,0 5px 18px #0001;border-color:#ffffff22}
+body.goldMode .pg input.find{min-height:46px;color:#fff;border-radius:16px;outline-color:#e5c283}
+body.goldMode .pg .urow{padding:13px 12px;border-bottom:1px solid var(--line)}
+body.goldMode .pg .urow b{font-size:14px}body.goldMode .pg .urow .n span{font-size:12px;color:#bcbab7}
+body.goldMode .pg .pgx{cursor:pointer}body.goldMode .pg .pnTabs{gap:4px;padding:4px;border:1px solid var(--line);border-radius:24px;background:#09090a80}
+body.goldMode .pg .pnTab{background:transparent;border-radius:24px;font-size:12px}
+body.goldMode .pg .pnTab.on,body.goldMode .pnB.gold,body.goldMode .pg .pnSw.on{color:#20190f;background:linear-gradient(120deg,#cca062,#ffedbf,#d7b377)}
+body.goldMode .pg .pnCard,body.goldMode .pg .card2{border-radius:22px;padding:16px}
+body.goldMode .pg .pnB{border-radius:22px;min-height:44px}
+body.goldMode .pnSheet{background:radial-gradient(ellipse at top right,#373533,#161719 72%);border-top-color:#d9be8f70;border-radius:28px 28px 0 0}
+body.goldMode .panelBack{margin-bottom:14px;position:sticky;top:0;z-index:4;backdrop-filter:blur(26px)}
+body.goldMode .pg .pnTiles{gap:9px;margin-block:14px}
+body.goldMode .pg .pnTile{border-radius:20px;padding:14px;min-height:104px}
+body.goldMode .pg .pnTile i{display:flex;align-items:center;justify-content:space-between;color:#f7d699}
+body.goldMode .pg .pnTile i:after{content:'›';color:#fff8;font:20px system-ui}
+body.goldMode .pg .pnTile b{color:#fff;margin:10px 0 3px}
+body.goldMode .pg .pnTile em{right:29px}
+body.goldMode .pg .pnTile svg{display:block;stroke:currentColor;stroke-width:1.6;fill:none;width:23px;height:23px;stroke-linecap:round;stroke-linejoin:round}
+body.goldMode .pg .pnRow{padding:11px 0;overflow-wrap:anywhere}
+body.goldMode .pg .pnRow b{min-width:23%}
+body.goldMode .pg .pnSeg{border-radius:24px}
+body.goldMode .pg .pnSeg span{padding:10px 4px}
+body.goldMode .pg .pnSeg span.on{background:#e4c18b24;color:#ffdd9f}
 `
-const studio=document.createElement('button')
-studio.id='goldReturn';studio.textContent='‹ Reels';studio.hidden=true
-studio.onclick=()=>{stop();showPod(false);document.body.classList.remove('studioOpen');host.hidden=false;studio.hidden=true;refreshTiles()}
 localize();draw()
 document.head.append(theme)
 document.body.classList.add('goldMode')
 $('app').append(host)
-if(D.admin)$('app').append(studio)
+window.addEventListener('panelclosed',refreshTiles)
 document.addEventListener('visibilitychange',async()=>{
  if(document.hidden){for(const v of s.querySelectorAll('video'))v.pause();return}
  refreshTiles()

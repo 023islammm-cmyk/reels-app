@@ -240,7 +240,7 @@
     }).join("");
     const count = g.steps.reduce((a, s) => a + (s.multi ? s.multi[0] : 1), 0);
     document.getElementById("pgGuide").innerHTML = `
-      <div class="gtop"><span class="gx" id="gclose">‹</span><div><b>${(typeof icon === "function" ? icon(style) + " " : "") + (window.goldName?.(style.id) || label(style))}</b>
+      <div class="gtop"><span class="gx" id="gclose" style="width:auto;padding:0 12px;border-radius:20px;color:#f0ce91;font-size:13px">‹ ${backLabel()}</span><div><b>${(typeof icon === "function" ? icon(style) + " " : "") + (window.goldName?.(style.id) || label(style))}</b>
         <small class="${blog ? "gtime" : ""}">${count}${g.steps.some(s => s.multi) ? "+" : ""} ${w().need}${blog ? " · " + L({kk:"Ең көбі",ru:"До",en:"Up to"}) + " " + seconds(limitOf(g.steps[0])) : ""}</small></div></div>
       <div class="grows">${blog ? tips() : ""}${rows}
         <div class="grow res${compact}">${reel(style.id, "r", w().made)}<div class="gside" style="justify-content:center;gap:8px">
